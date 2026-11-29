@@ -8,7 +8,9 @@
         "agent-skills",
         "coding-agents",
         "engineering",
-        "developer-tools"
+        "developer-tools",
+        "agent-loop",
+        "ai-agents"
     ],
     "support": {
         "issues": "https://github.com/voku/agent-skills/issues",
