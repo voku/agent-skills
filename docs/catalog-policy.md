@@ -9,5 +9,7 @@ package-aware tooling, or the model's baseline knowledge is the better source. I
 version-sensitive Laravel, React, Tailwind, Playwright, state-management, SEO, and similar
 reference material should be looked up from its semantic owner when needed.
 
-Each skill's own `SKILL.md`, rules, metadata, and supporting files define its actual contract.
-README summaries are intentionally not a second hand-maintained manifest.
+Each skill's own `SKILL.md` (and its `rules/`, when it has them) is its canonical contract. A skill's
+`README.md`, `AGENTS.md` and `metadata.json` are supporting projections only, unless the skill
+explicitly establishes a narrower owner contract. README summaries are intentionally not a second
+hand-maintained manifest.
