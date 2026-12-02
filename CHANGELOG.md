@@ -6,6 +6,16 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-02 - Developer communication
+
+### Added
+
+- Added `developer-communication` for short, direct developer-facing prose in review results, clarifying questions, decision requests and PR/issue text: start with the point, keep evidence verbatim, ask instead of deciding for the reader, no recap or filler. Context: developers reported agent reviews and follow-up questions as too long to read.
+
+### Changed
+
+- `requirements-interview` asks questions directly, keeps user-owned decisions open, and omits empty summary sections instead of filling every heading.
+
 ## 2026-11-01 - Optional Composer distribution
 
 ### Added

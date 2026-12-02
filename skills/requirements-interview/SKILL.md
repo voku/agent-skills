@@ -32,7 +32,9 @@ Before asking the user questions:
 
 ## Output Contract
 
-Produce a concise implementation-ready summary with:
+Ask each question directly, with only the context needed to answer it. Offer A/B/C options only when several real options exist, and leave a decision that belongs to the user open instead of recommending by default. When `developer-communication` is installed, follow it for the wording of questions and the summary.
+
+Produce a concise implementation-ready summary. One line per item; omit a section that has nothing new instead of filling it:
 
 - **Problem / outcome**: what needs to change and why.
 - **Scope**: included work and explicit non-goals.

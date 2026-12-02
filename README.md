@@ -6,7 +6,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/voku/agent-skills?style=flat-square)](https://github.com/voku/agent-skills/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/voku/agent-skills?style=flat-square)](https://github.com/voku/agent-skills/network/members)
 
-**Make your coding agent follow evidence, scope and review discipline instead of generic best-practice lists: 20 portable engineering skills, each a checked `SKILL.md` contract that Agent Skills clients load on demand.**
+**Make your coding agent follow evidence, scope and review discipline instead of generic best-practice lists: 21 portable engineering skills, each a checked `SKILL.md` contract that Agent Skills clients load on demand.**
 
 You get:
 
