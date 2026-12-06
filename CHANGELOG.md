@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-06 - Security review: executable adversarial verification
+
+### Added
+
+- `code-review-security` 2.1.0 adds `sec-adversarial-verification`. When a suspected vulnerability can be exercised safely, the reviewer builds the smallest executable counterexample in an authorized isolated environment with synthetic data, adds a negative control where practical, and checks that the fixture reaches the intended boundary. Each result is classified as `reproduced`, `not reproduced`, `inconclusive` or `reasoned`: executing a probe is not proof of exploitability by itself, and a reasoned finding stays valid. Execution is never a gate and never sets severity. Probes stay outside the reviewed candidate, and recorded commands and observations are sanitized. Live systems, real credentials, destructive operations and unauthorized project commands are out of bounds. Finding lines keep their shape and end with a `Proof:` clause. Context: voku/agent-loop#1511 and #1492.
+- Manual eval `evals/code-review-security/adversarial-verification.md` covers a reproduced vulnerability, a suspicion disproved by execution, an inconclusive or unavailable environment, and a prohibited live-system probe.
+
 ## 2026-12-02 - Developer communication
 
 ### Added
