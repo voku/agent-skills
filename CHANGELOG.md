@@ -6,6 +6,16 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-06 - Performance review: empirical scaling evidence
+
+### Added
+
+- `code-review-performance` 2.1.0 adds `perf-empirical-scaling`. Where a suspected cost problem can be exercised safely, the reviewer measures deterministic operation counts (queries, remote calls, file reads, allocations, peak memory) across increasing synthetic input sizes. Each measurement is compared with the stated expected behaviour and a negative control, and with the base in a separate scratch worktree for regressions. Wall-clock time is supporting evidence only.
+  - Findings are `measured regression` (material and repeatable), `demonstrated growth` (beyond the expected behaviour, for example linear queries or memory where constant is expected) or `reasoned`. `not reproduced` stays in the investigation evidence, and `inconclusive` is never a confirmed defect.
+  - Observed scaling is evidence, not proof of a Big-O class. A zero count can be correct when the path is shown to run. Unsupported micro-optimizations are dropped.
+  - The same boundaries as the security rule apply: authorized isolated environments, synthetic fixtures and existing tooling; no load tests on shared systems; probes stay outside the candidate; sanitized records; measurement is never a gate and never sets severity. Finding lines keep their shape and end with a `Proof:` clause. Context: voku/agent-loop#1511 and #1492.
+- Manual eval `evals/code-review-performance/empirical-scaling.md` covers N+1 query growth against a constant-query control, memory growth where streaming is expected, a disproved suspicion, a measured regression, inconclusive measurements, an unsupported micro-optimization and a prohibited shared-system load test.
+
 ## 2026-12-06 - Security review: executable adversarial verification
 
 ### Added
