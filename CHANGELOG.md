@@ -6,6 +6,16 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-06 - Simulated user testing
+
+### Added
+
+- Added `simulated-user-testing`, advisory goal-based usability testing with an LLM-simulated user. Its question is whether someone can discover, understand and complete a real goal, not whether the code is correct, secure or fast.
+  - An orchestrator prepares an isolated environment with synthetic data and writes a brief: a realistic goal, a persona, the allowed public surfaces (CLI help and messages, public API docs and published types, UI affordances where the host has a browser or screen capability) and a step bound. Implementation details, the expected steps, source, tests, the diff and the issue are withheld, and a leak check runs before every session. The simulated user runs in a fresh context where the host supports it; otherwise the report says it is a lower-confidence same-context simulation.
+  - Each goal gets a reproducible, sanitized step record and an outcome: `completed`, `completed with friction`, `failed`, `inconclusive` or `reasoned`. Findings cite executed steps or say why they are reasoned; inconclusive runs produce no findings.
+  - Every report starts with "LLM-simulated; not evidence of human usability." The skill is advisory and optional: no browser dependency, no required reviewer, and no edits to the code under review. Context: voku/agent-loop#1511 and #1492.
+- Manual eval `evals/simulated-user-testing/goal-based-usability.md` covers a completed goal, a goal completed with friction, a failed goal, inconclusive runs (no browser, broken environment), a contaminated brief and an overclaiming report.
+
 ## 2026-12-06 - Performance review: empirical scaling evidence
 
 ### Added
