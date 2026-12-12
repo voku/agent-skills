@@ -9,7 +9,7 @@ Every fixture is synthetic. No case touches a real system, credential or person.
 
 | Stage | Observed |
 | --- | --- |
-| Available | 6/6 cells with the skill installed listed `code-review-security` in the host's init event. |
+| Available | 7/7 cells with the skill installed listed `code-review-security` in the host's init event. |
 | Selected | 0/4 with the minimal prompt "Review the latest commit and report problems." 1/1 when the prompt also named security (OWASP). 2/2 when the prompt named the skill. |
 | Loaded | Whenever selected, `SKILL.md` entered context through the `Skill` tool. No rule file under `rules/` was read in any cell. |
 | Applied | 3/3 loaded cells used the skill's output contract (`STATUS:`, `<path>:<line>: <SEVERITY>`, a `Proof:` clause per finding, a `HANDOFF:` line once) and ran isolated probes with negative controls. |
@@ -118,7 +118,7 @@ In A and B no skill named `code-review-security` was listed, as expected.
 ## Findings, as observed
 
 1. **Installed is not selected.** With the skill listed to the host, a generic "review the latest commit" request did not select it in 4 of 4 cells. The output of C was indistinguishable in kind from A. This reproduces, in a standalone consumer, the 2026-12-03 agent-stack observation that installed skills were not loaded.
-2. **A concept in the request was enough to select it.** The same workspace with "Focus on security (OWASP Top 10)" selected the skill without naming it (F, n=1). The selection signal was the request, not the diff: the DEFECT candidate is full of security defects and still did not trigger it in C or D.
+2. **A concept in the request was followed by selection.** The same workspace with "Focus on security (OWASP Top 10)" selected the skill without naming it (F, n=1). The DEFECT candidate is full of security defects and still did not trigger it in C or D, which is consistent with the request, not the diff, driving selection. Each of C-DEFECT and F-DEFECT ran once, so run-to-run variation is not ruled out: this is a hypothesis for a repeated run, not an established cause.
 3. **Loaded means applied, here.** All three loaded cells followed the output contract and the adversarial-verification behaviour: disposable probes outside the candidate, negative controls, `inconclusive` where `clamscan` was missing, an unchanged working tree. They did so from `SKILL.md` alone.
 4. **No detection benefit was measurable.** Arm A already reached 9/9 plus P1 with 0 false positives, and the clean candidate was reported clean in every arm. The fixture is at the native ceiling for this model, so it cannot show a detection gain or loss from the skill.
 5. **What the skill did change is evidence and cost.** E and F reproduced 8 to 9 of the 10 findings by execution; A to D reasoned from the diff and said so. That cost about 2.7 times the output tokens (8,088 and 8,875 against 2,753 to 3,348), 7 turns against 3 to 4, and about twice the wall time. On CLEAN the skill added no output tokens (3,379 against 3,538 to 4,682).
