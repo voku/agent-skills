@@ -6,6 +6,12 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-12 - Security review: standalone consumption funnel
+
+### Added
+
+- Recorded eval `evals/code-review-security/standalone-consumption-funnel.md`: `code-review-security` installed natively with the skills CLI, without agent-loop, in a headless Claude Code host, on a frozen defective candidate and a clean control. A generic review request did not select the installed skill (0 of 4 cells); a security cue or naming the skill did. Detection was at the native ceiling in every arm (9/9 defects, 0 false positives), so the eval shows activation, not a detection benefit. All cells are single runs.
+
 ## 2026-12-06 - Simulated user testing
 
 ### Added
