@@ -4,7 +4,7 @@ description: Git best practices, branching strategies, conventional commits, PR 
 license: MIT
 metadata:
   author: agent-skills
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Git Workflow
@@ -45,7 +45,7 @@ Reference these guidelines when:
 - [branch-lifecycle.md](rules/branch-lifecycle.md) - Use short-lived typed branches (`feat/`, `fix/`, `chore/`), keep `main` protected from direct pushes, delete branches upon merge, and branch per-feature/package in monorepos.
 
 ### 3. Pull Requests (HIGH) — 1 rule
-- [pr-lifecycle.md](rules/pr-lifecycle.md) - Keep PRs small and focused (<400 lines), use structured templates with test evidence, open Draft PRs early, require green CI checks before merge, and prefer squash-merging feature branches.
+- [pr-lifecycle.md](rules/pr-lifecycle.md) - Keep PRs small and focused (<400 lines), use structured templates with test evidence, open Draft PRs early, review the full diff yourself before pushing, require green CI checks before merge, and prefer squash-merging feature branches.
 
 ### 4. History Management (MEDIUM) — 1 rule
 - [history-hygiene.md](rules/history-hygiene.md) - Maintain a clean linear history with interactive rebase (`git rebase -i`), never force-push to shared branches, tag semantic releases (`v1.2.3`), and isolate parallel work with `git worktree`.

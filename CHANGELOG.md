@@ -6,6 +6,12 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-12 - Git workflow: review before you push
+
+### Changed
+
+- `git-workflow` 2.2.0 adds rule 5 to `pr-lifecycle`, "Review Before You Push": before pushing a branch that triggers reviewers, read the full diff against its base as a reviewer would, and use an independent reviewer when you can, so a reviewer's first pass and a rate-limited review bot's quota go to what the author could not see. Evidence: on voku/agent-edit#97 and voku/agent-map#253, an automated reviewer found five real defects after CI was green (among them a source constant that differed from the value the mirrored code writes), and its quota ran out three times in the same work session.
+
 ## 2026-12-12 - Security review: standalone consumption funnel
 
 ### Added
