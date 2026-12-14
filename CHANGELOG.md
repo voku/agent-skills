@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-14 - Developer communication: a configured language wins
+
+### Changed
+
+- `developer-communication` 1.1.0: when the tool or project an agent reports for has a configured output language, that language wins over the language of the chat. Tool output is relayed as it is, the agent's own lines use the same language, and a translation happens only on request.
+  - Context: in a voku/agent-loop session a host retold an English decision card in German because the developer had written German. The developer read several CLI tabs at once and could not match the retold text to the tool's own output.
+
 ## 2026-12-14 - Simplicity review: protected code and fix kinds
 
 ### Changed

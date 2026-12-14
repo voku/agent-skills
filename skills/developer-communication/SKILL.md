@@ -4,7 +4,7 @@ description: Short, direct developer-facing prose for review results, clarifying
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Developer Communication
@@ -56,7 +56,7 @@ Brevity removes filler, never facts.
 
 ## Language and tone
 
-- Write in the reader's language. In German, keep established English technical terms (Pull Request, Commit, Owner, Workflow, Hook) and plain everyday wording; "ggf.", "eigentlich", "oder?" are fine.
+- Write in the reader's language. When the tool or project you report for has a configured output language, that one wins over the language of the chat: relay text the tool produced as it is, and write your own lines around it in the same language. Translate tool output only when the reader asks. In German, keep established English technical terms (Pull Request, Commit, Owner, Workflow, Hook) and plain everyday wording; "ggf.", "eigentlich", "oder?" are fine.
 - Direct, constructive, on the technical problem, not the person.
 - Dry humor or an occasional `:P`, `:/`, `😅` is fine when the situation provides it. Never forced.
 
