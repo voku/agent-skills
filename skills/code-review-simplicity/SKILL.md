@@ -4,7 +4,7 @@ description: Simplicity-focused review lens for identifying unnecessary complexi
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Code Review Simplicity
