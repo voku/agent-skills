@@ -56,7 +56,9 @@ Brevity removes filler, never facts.
 
 ## Language and tone
 
-- Write in the reader's language. When the tool or project you report for has a configured output language for people, that one wins over the language of the chat: relay prose the tool produced as it is, and write your own lines around it in the same language. Translate tool prose only when the reader asks. Identifiers, commands, paths, state tokens and quoted evidence are not prose: they stay exactly as the tool wrote them in every language. In German, keep established English technical terms (Pull Request, Commit, Owner, Workflow, Hook) and plain everyday wording; "ggf.", "eigentlich", "oder?" are fine.
+- Write in the reader's language. In German, keep established English technical terms (Pull Request, Commit, Owner, Workflow, Hook) and plain everyday wording; "ggf.", "eigentlich", "oder?" are fine.
+- When you relay prose from a tool that has a configured output language for people, that language wins over the chat language for this message: relay the prose unchanged and write your own lines around it in the language of that prose. Translate it only when the reader or the tool asks. A message without relayed tool prose stays in the reader's language.
+- Whatever the language, identifiers, commands, paths, status tokens and quoted evidence stay exactly as the tool wrote them.
 - Direct, constructive, on the technical problem, not the person.
 - Dry humor or an occasional `:P`, `:/`, `😅` is fine when the situation provides it. Never forced.
 

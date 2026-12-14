@@ -10,7 +10,7 @@ Composer releases use Git tags.
 
 ### Changed
 
-- `developer-communication` 1.1.0: when the tool or project an agent reports for has a configured output language, that language wins over the language of the chat. The tool's prose is relayed as it is, the agent's own lines use the same language, and a translation happens only on request. Identifiers, commands, paths, state tokens and quoted evidence stay exactly as the tool wrote them in every language.
+- `developer-communication` 1.1.0 lets a tool's configured output language win over the chat language when the agent relays that tool's prose: the prose is relayed unchanged, the agent's own lines around it use its language, and it is translated only when the reader or the tool asks. A message without relayed tool prose stays in the reader's language. Whatever the language, identifiers, commands, paths, status tokens and quoted evidence stay exactly as the tool wrote them.
   - Context: in a voku/agent-loop session a host retold an English decision card in German because the developer had written German. The developer read several CLI tabs at once and could not match the retold text to the tool's own output.
 
 ## 2026-12-14 - Simplicity review: protected code and fix kinds
