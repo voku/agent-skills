@@ -18,6 +18,15 @@ Composer releases use Git tags.
 
 - Recorded eval `evals/code-review-security/standalone-consumption-funnel.md`: `code-review-security` installed natively with the skills CLI, without agent-loop, in a headless Claude Code host, on a frozen defective candidate and a clean control. A generic review request did not select the installed skill (0 of 4 cells); a security cue or naming the skill did. Detection was at the native ceiling in every arm (9/9 defects, 0 false positives), so the eval shows activation, not a detection benefit. All cells are single runs.
 
+## 2026-12-14 - Simplicity review: protected code and fix kinds
+
+### Changed
+
+- `code-review-simplicity` 2.1.0 extends the list of code that is never "bloat": output escaping and request-forgery tokens, operational logging and audit-trail writes, compatibility shims production still needs, localization wrappers and code a team deliberately kept local.
+  - Dead-code claims check callers including dynamic dispatch, configuration, templates and generated code.
+  - A finding's fix may start with its kind (`delete`, `reuse`, `stdlib`, `native`, `yagni`, `shrink`, `boundary`). The finding line keeps its shape.
+  - Context: a consuming project kept these rules in its own copy of the lens; they are not project-specific.
+
 ## 2026-12-06 - Simulated user testing
 
 ### Added
