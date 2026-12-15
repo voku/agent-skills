@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-15 - Developer communication: choose the shape
+
+### Changed
+
+- `developer-communication` 1.2.0 adds "Choose the shape": plain sentences stay the default, and structure is used only when the content already has that shape. That means a table for options compared on the same criteria, a checklist for a plan, done/in progress/blocked for progress, one line per check with its observed result for validation, Mermaid for flows, a language-tagged block or focused diff for code, and the direct answer for a simple question. Status icons mark only observed results (not run is `⏳`, unknown is `❔`, never `✅`). Output another tool generated keeps that tool's shape: no re-tabling, restyling, reordering or added icons. "Chat / agent reply" no longer forbids headings outright; it allows them for replies with several independent parts. The brevity, evidence and "ask, don't decide" rules are unchanged, and two examples were added (comparison table, validation result).
+  - Context: voku/agent-loop#1840. The skill only said what to avoid, so agents writing plans, comparisons and status reports either stayed in plain prose or invented their own layout. The manual eval in `evals/developer-communication/` measured the opposite failure (22 bold markers without the skill), which the "Avoid" list still covers. Re-run that eval against 1.2.0.
+
 ## 2026-12-14 - Developer communication: a configured language wins
 
 ### Changed

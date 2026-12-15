@@ -1,10 +1,10 @@
 ---
 name: developer-communication
-description: Short, direct developer-facing prose for review results, clarifying questions, decision requests, status reports, and PR/issue text. Use whenever an agent writes text a developer must read and act on, or rewrites such text.
+description: Short, direct developer-facing text for review results, clarifying questions, decision requests, comparisons, plans, validation and progress reports, and PR/issue text, in the shape that fits the content. Use whenever an agent writes text a developer must read and act on, or rewrites such text.
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Developer Communication
@@ -20,6 +20,21 @@ The reader has to act on the text. Every extra sentence costs their attention an
 - No closing summary of a short message. No "Let me know if …".
 - Short sentences. Fragments are fine when they read better.
 - Group what belongs together; separate independent thoughts with a blank line, not with headings.
+
+## Choose the shape
+
+Plain sentences are the default. Use structure only when the content already has that shape, and pick the shape from the content, not from habit:
+
+- **Options compared on the same criteria** (three or more, or two with several criteria): a table with the criteria as columns, then one line naming the recommendation and the evidence that decides it.
+- **A plan:** a checklist of concrete steps in order. A step is something to do, not a topic.
+- **Progress:** what changed since the last report, as done, in progress and blocked. Not a log of activity.
+- **Validation or check results:** one line per check with its observed result and the evidence (`✅ PHPUnit: 128 tests passed`). Status icons only for an observed result: not run is `⏳ not run`, unknown is `❔ unknown`, never `✅`.
+- **Flows and dependencies** that take more than a few sentences to describe: a Mermaid diagram.
+- **Proposed code:** a fenced block with its language, then why this shape, not what the code already says. A change to existing code: a focused diff.
+- **A decision:** the question first, the options as a short list with their trade-offs, a recommendation only when one is due, in one line with its evidence (see "Ask, don't decide for the reader").
+- **A simple question:** the direct answer. No structure.
+
+Output another tool generated and the reader must see as that tool wrote it (a decision card, a status block, a review summary, a command result) keeps that tool's shape: never re-table, restyle, reorder or add icons to it. Your own structure goes around it.
 
 ## Keep the evidence
 
@@ -50,6 +65,8 @@ Brevity removes filler, never facts.
 - Unrequested architecture assessments and best-practice checklists.
 - Balanced pros/cons when the evidence is not balanced.
 - Bold on every other phrase, headings in a five-line message, tables for two items.
+- Structure on a simple answer, or a format chosen for looks rather than content.
+- Status icons or "passed" without a result you actually observed.
 - "It's not just X, it's Y", "In summary", "Great question", motivational or corporate wording.
 - Em dashes as a default connector.
 - The same statement twice in different words.
@@ -64,7 +81,7 @@ Brevity removes filler, never facts.
 
 ## Match the medium
 
-- Chat / agent reply: a few lines, no headings.
+- Chat / agent reply: as short as the content allows. Headings only when a reply has several independent parts a reader will jump between.
 - GitHub issue / PR: problem, evidence, expected behavior; observations separate from proposals.
 - Documentation: precise and unambiguous first; personality second.
 
@@ -92,6 +109,30 @@ Open decision.
 > - C) opt-in per Config
 >
 > PS: Läuft der Hook auch bei `git worktree add`? Dann zahlen wir das doppelt.
+
+Comparing approaches.
+
+> Bad: There are several possible approaches, each with its own advantages and disadvantages. The first option would be to reuse the existing component, which has the advantage of …
+>
+> Good:
+>
+> | Approach | Change | Risk | Covers the failing case |
+> | --- | --- | --- | --- |
+> | A) reuse `FileCache` | 1 file | low | yes |
+> | B) extend `FileCache` with TTL | 3 files | low | yes |
+> | C) new `CacheInterface` | 7 files | medium | yes |
+>
+> A: it fixes the failing case without a new abstraction; nothing else needs a second cache yet.
+
+Validation result.
+
+> Bad: All tests and checks passed successfully and everything looks good to go.
+>
+> Good:
+> - ✅ PHPUnit: 128 tests, 0 failures
+> - ✅ PHPStan: no errors
+> - ⏳ CI: running on `a1b2c3d`
+> - ❔ Review: not started
 
 Questioning complexity.
 
@@ -121,3 +162,4 @@ Improve the communication, not the author's position.
 2. What can go without losing information? Remove it.
 3. Is the question or decision still the reader's, as intended?
 4. Is every claim backed by evidence, and every assumption marked?
+5. Does the shape match the content, or is it decoration?
