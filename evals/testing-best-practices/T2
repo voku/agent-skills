@@ -1,0 +1,1 @@
+Change can_edit so only the owner with edit permission in the same tenant can edit an active document. Users have id, tenant, permissions. Documents have owner, tenant, deleted.

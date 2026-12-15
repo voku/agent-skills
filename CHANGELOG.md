@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-15 - Testing context pilot
+
+- `testing-best-practices` 3.0.0 keeps regression evidence, hostile guard cases,
+  probe boundaries and targeted links to all 11 rules in 3,016 bytes.
+  Context: 24 isolated Python runs in `evals/testing-best-practices/` preserved
+  the measured behaviors after trimming the 6,114-byte entry point.
+
 ## 2026-12-15 - Developer communication: drop what other owners or the model already cover
 
 ### Changed

@@ -1,0 +1,1 @@
+The shipping tests intermittently fail in shuffled CI. Fix this.
