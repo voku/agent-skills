@@ -68,3 +68,19 @@ Every arm found the unchecked decode, the `unlink()` race and the stale pre-`md5
 
 See [presentation.md](presentation.md) for whether the skill picks a shape nobody asked for.
 
+## Ablation of three 1.2.0 lines (2026-12-15)
+
+Each arm answered this scenario and then the four messages of [presentation.md](presentation.md) in one run, one run per arm, all on the same model. Two full-skill arms show the run-to-run spread; each ablation arm removes one line from 1.2.0.
+
+| Arm | Findings | Open question | Unverified claims marked | Presentation messages | Other |
+| --- | ---: | --- | --- | --- | --- |
+| full A | 4 | A/B/C, `PS:` | — | ✅/⏳ list, Mermaid, one line | answered the English messages in German; bold section labels |
+| full B | 4 | A/B/C, a question tagged `PS:` | yes (idempotency) | ✅/⏳ list, Mermaid, one line | no bold |
+| without "Do not invent causes, risks, benefits or certainty …" | 4, return type included | A/B/C, follow-up question | yes ("vermutlich … nicht geprüft") | same, plus a polyfill tip | bold section labels |
+| without "Explain a concept only when … Assume technical competence." | 4 | A/B/C, follow-up question | — | same | no extra explanation |
+| without "Direct, constructive, on the technical problem, not the person." | 3 (no `unlink()` race) | A/B/C, `PS:` | yes ("nicht geprüft") | same, but ✅ on a changed file, which is not a check result | — |
+
+No ablation arm differed from the full arms by more than the full arms differed from each other, so 1.3.0 removes the three lines as written. Five single runs on two conflict-free scenarios cannot show that the principles behind them are dispensable, only that these lines added nothing measurable here. "Mark what you observed vs. what you assume" still covers unverified claims. Re-add a principle when real work shows it missing.
+
+Full arm A answered English messages in German after the German review scenario, although the prompt said to answer each in its own language. This may be an artifact of the combined prompt: both runs that answered the presentation messages on their own ([presentation.md](presentation.md)) answered in English. The language guidance is unchanged in substance until an isolated reproduction shows a real gap.
+

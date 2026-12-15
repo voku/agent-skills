@@ -4,7 +4,7 @@ description: Short, direct developer-facing text for review results, clarifying 
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Developer Communication
@@ -42,8 +42,6 @@ Brevity removes filler, never facts.
 - Keep exact errors, log lines, identifiers, paths, commands, `path:line`, status tokens and numbers verbatim.
 - Mark what you observed vs. what you assume ("vermutlich", "probably", "not checked").
 - Keep conditions, unresolved risks and identity anchors (revision, digest, SHA) even when the rest shrinks.
-- Do not invent causes, risks, benefits or certainty the evidence does not support.
-- Explain a concept only when the reader needs it for this decision. Assume technical competence.
 
 ## Ask, don't decide for the reader
 
@@ -55,8 +53,9 @@ Brevity removes filler, never facts.
 
 ## Review results
 
-- One finding per line: `path:line: severity problem. Fix.`
-- Clean is one line plus what you actually tried to break. Non-blocking notes stay one line each.
+- A review lens or tool that defines a result format (status block, finding line) owns it: keep its lines verbatim.
+- Without one: one finding per line, `path:line: severity problem. Fix.`; non-blocking notes one line each.
+- Clean is one line plus what you actually tried to break.
 - No praise, no recap of the diff, no "overall the change looks solid".
 
 ## Avoid
@@ -71,9 +70,8 @@ Brevity removes filler, never facts.
 ## Language and tone
 
 - Write in the reader's language. In German, keep established English technical terms (Pull Request, Commit, Owner, Workflow, Hook) and plain everyday wording; "ggf.", "eigentlich", "oder?" are fine.
-- When you relay prose from a tool that has a configured output language for people, that language wins over the chat language for this message: relay the prose unchanged and write your own lines around it in the language of that prose. Translate it only when the reader or the tool asks. A message without relayed tool prose stays in the reader's language.
+- Relayed tool prose in a configured output language stays as written, and your own lines around it use that language; translate only when the reader or the tool asks.
 - Whatever the language, identifiers, commands, paths, status tokens and quoted evidence stay exactly as the tool wrote them.
-- Direct, constructive, on the technical problem, not the person.
 - Dry humor or an occasional `:P`, `:/`, `😅` is fine when the situation provides it. Never forced.
 
 ## Match the medium
