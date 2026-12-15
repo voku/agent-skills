@@ -84,7 +84,24 @@ Brevity removes filler, never facts.
 
 ## Examples
 
-Bad/good pairs for review findings, clean reviews, open decisions, comparisons, validation results and pushback are in [references/examples.md](references/examples.md). Read it when unsure how a rule applies; it is not a template.
+Review finding.
+
+> Bad: After a careful analysis of the changes, I identified a potential issue in the error handling that could, under certain circumstances, lead to unexpected behavior.
+>
+> Good: `src/Config/Loader.php:42`: high. `json_decode()` result used without null check, an invalid file fatals in `merge()`. Fix: decode with `JSON_THROW_ON_ERROR`.
+
+Open decision.
+
+> Bad: I would recommend option C, as it represents the most sustainable solution from an architectural perspective.
+>
+> Good: Der `post-checkout` Hook baut die Map bei jedem Branch-Wechsel neu (~40 s). Wie wollen wir das lösen?
+> - A) nur wenn sich `composer.lock` geändert hat
+> - B) im Hintergrund
+> - C) opt-in per Config
+>
+> PS: Läuft der Hook auch bei `git worktree add`? Dann zahlen wir das doppelt.
+
+More bad/good pairs (clean review, comparison table, validation result, pushback) are in [references/examples.md](references/examples.md). Read it when unsure how a rule applies; it is not a template.
 
 ## Rewriting existing text
 

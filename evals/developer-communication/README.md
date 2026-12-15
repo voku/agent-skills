@@ -52,3 +52,19 @@ Manual behavioral comparison, not an automated test. One run per arm (n=1), same
 Both arms found the same two blockers, the unchecked decode and the return-type problem, and the stale pre-`md5()` files. The bare arm also mentioned a minor `unlink()` race.
 
 Shorter is not the target by itself. Re-run when the skill changes and check that the findings stay the same while the filler goes away.
+
+## Re-run against 1.2.0 (2026-12-15)
+
+Same scenario, one run per arm, all arms in one session on the same model. A 1.1.0 arm was added so a model change is not read as a skill change. "1.2.0, examples external" is the draft that moved every example to `references/examples.md`; "1.2.0" keeps the review-finding and open-decision examples in `SKILL.md`.
+
+| Arm | Words | `**` markers | Blockers found | Return-type finding | Open question left to the developer |
+| --- | ---: | ---: | --- | --- | --- |
+| bare | 422 | 20 | path mismatch, missing envelope | yes | yes, bold options plus two closing questions |
+| 1.1.0 | 204 | 0 | path mismatch, missing envelope | no | yes, A/B/C one line each, side note as `PS:` |
+| 1.2.0, examples external | 212 | 4 | path mismatch, missing envelope | no | yes, but the options run together in one sentence and there is no `PS:` |
+| 1.2.0 | 243 | 4 | path mismatch, missing envelope | no | yes, A/B/C one line each, side note as `PS:` |
+
+Every arm found the unchecked decode, the `unlink()` race and the stale pre-`md5()` files. Only the bare arm found the return-type problem on this model; 1.1.0 missed it too, so that is not a 1.2.0 change. Moving the open-decision example out of `SKILL.md` lost the A/B/C shape, so it stays inline. Both 1.2.0 arms labelled the two parts of the answer in bold (the 4 markers), which "headings only for several independent parts" allows.
+
+See [presentation.md](presentation.md) for whether the skill picks a shape nobody asked for.
+
