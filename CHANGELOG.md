@@ -11,10 +11,10 @@ Composer releases use Git tags.
 ### Changed
 
 - `developer-communication` 1.3.0 removes rules owned elsewhere and three lines an ablation found no effect for:
-  - "Review results" is one line: a review lens or tool that defines a result format owns it, and its lines stay verbatim; a clean result still names what was tried. The finding line and the `STATUS:` block are already defined by the `code-review-*` lenses here and by voku/agent-loop's code-review contract.
+  - "Review results" defers to a review lens or tool that defines a result format: its lines stay verbatim. The portable rules stay for use without one: one finding per line (`path:line: severity problem. Fix.`), clean as one line plus what was tried, no praise or recap.
   - The configured-output-language rule is one sentence. The mechanics (which language, when to translate) stay with the tool that relays the prose.
-  - Removed "Do not invent causes, risks, benefits or certainty …", "Explain a concept only when … Assume technical competence." and "Direct, constructive, on the technical problem, not the person.". Removing each one changed nothing beyond the spread between two full-skill runs. See the ablation section in `evals/developer-communication/README.md`.
-  - Context: voku/agent-loop#1840, code before skill prose. `SKILL.md` shrinks from 6.9 KB to 6.4 KB.
+  - Removed "Do not invent causes, risks, benefits or certainty …", "Explain a concept only when … Assume technical competence." and "Direct, constructive, on the technical problem, not the person.". Removing each one changed nothing beyond the spread between two full-skill runs. That is five single runs on two scenarios: evidence that these lines added nothing here, not that the principles are dispensable. See the ablation section in `evals/developer-communication/README.md`.
+  - Context: voku/agent-loop#1840, code before skill prose. `SKILL.md` shrinks from 6.9 KB to 6.6 KB.
 
 ## 2026-12-15 - Developer communication: choose the shape
 

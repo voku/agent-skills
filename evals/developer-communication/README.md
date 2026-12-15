@@ -80,7 +80,7 @@ Each arm answered this scenario and then the four messages of [presentation.md](
 | without "Explain a concept only when … Assume technical competence." | 4 | A/B/C, follow-up question | — | same | no extra explanation |
 | without "Direct, constructive, on the technical problem, not the person." | 3 (no `unlink()` race) | A/B/C, `PS:` | yes ("nicht geprüft") | same, but ✅ on a changed file, which is not a check result | — |
 
-No ablation arm differed from the full arms by more than the full arms differed from each other, so 1.3.0 removes the three lines. "Mark what you observed vs. what you assume" still covers unverified claims. These scenarios contain no conflict, so a tone rule could only show an effect in one that does.
+No ablation arm differed from the full arms by more than the full arms differed from each other, so 1.3.0 removes the three lines as written. Five single runs on two conflict-free scenarios cannot show that the principles behind them are dispensable, only that these lines added nothing measurable here. "Mark what you observed vs. what you assume" still covers unverified claims. Re-add a principle when real work shows it missing.
 
-Full arm A answered English messages in German after the German review scenario, although the prompt said to answer each in its own language: "write in the reader's language" did not survive a language switch within one run. Not addressed in 1.3.0.
+Full arm A answered English messages in German after the German review scenario, although the prompt said to answer each in its own language. This may be an artifact of the combined prompt: both runs that answered the presentation messages on their own ([presentation.md](presentation.md)) answered in English. The language guidance is unchanged in substance until an isolated reproduction shows a real gap.
 

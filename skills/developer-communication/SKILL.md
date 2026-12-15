@@ -53,7 +53,10 @@ Brevity removes filler, never facts.
 
 ## Review results
 
-A review lens or tool that defines a result format (status block, finding line) owns it: keep its lines verbatim, and add no praise or recap of the diff around them. A clean result names what you tried to break.
+- A review lens or tool that defines a result format (status block, finding line) owns it: keep its lines verbatim.
+- Without one: one finding per line, `path:line: severity problem. Fix.`; non-blocking notes one line each.
+- Clean is one line plus what you actually tried to break.
+- No praise, no recap of the diff, no "overall the change looks solid".
 
 ## Avoid
 
