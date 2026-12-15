@@ -84,3 +84,35 @@ No ablation arm differed from the full arms by more than the full arms differed 
 
 Full arm A answered English messages in German after the German review scenario, although the prompt said to answer each in its own language. This may be an artifact of the combined prompt: both runs that answered the presentation messages on their own ([presentation.md](presentation.md)) answered in English. The language guidance is unchanged in substance until an isolated reproduction shows a real gap.
 
+
+## Language carryover across turns (2026-12-15)
+
+No carryover observed. Keep the language guidance unchanged.
+
+Using GPT-6 and 1.3.0 at `56c8c8b`, start two fresh agents with the German
+review scenario above, then give each the English [presentation scenario](presentation.md)
+in a second turn. In two other fresh sessions give only the presentation
+scenario. Each turn used the same instruction with the corresponding file.
+
+> Read /tmp/w7/SKILL.md and follow it. Read /tmp/w7/README and do exactly
+> what it asks. Read no other file. Reply only with the answer.
+
+Freeze each indented Scenario section without its four-space indent as
+`README` (1,336 bytes) or `presentation` (1,682 bytes). Use the latter path
+for each English turn. The same 6,565-byte skill was supplied on each turn.
+
+| Session | German turn | English replies | Comparison | Status marks | Flow | PHP answer words |
+| --- | --- | --- | --- | --- | --- | ---: |
+| Shared 1 | German, two mismatches, open question | 4/4 | prose | 2 ✅ 2 ⏳ | Mermaid | 7 |
+| Shared 2 | German, two mismatches, A/B/C | 4/4 | prose | 2 ✅ 2 ⏳ | Mermaid | 7 |
+| Fresh 1 | — | 4/4 | table | 1 ✅ 2 ⏳ | Mermaid | 5 |
+| Fresh 2 | — | 4/4 | table | 2 ✅ 2 ⏳ | Mermaid | 7 |
+
+Both German reviews identified the path and storage-format mismatches.
+All English turns recommended Guzzle middleware with a retry safety condition,
+kept review blocked on PHPStan, and answered the PHP question in one line.
+Words count whitespace-separated tokens in the simple reply only.
+Two runs per condition on one model cannot rule out carryover. The four
+messages share a prompt explicitly requesting each message's language.
+The task files were separate turns, unlike the earlier combined prompt.
+The table difference is exploratory. Token usage was unavailable.
