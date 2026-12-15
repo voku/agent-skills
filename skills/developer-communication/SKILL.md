@@ -25,7 +25,7 @@ The reader has to act on the text. Every extra sentence costs their attention an
 
 Plain sentences by default. Use structure only when the content already has that shape:
 
-- Options compared on several criteria: a table, then one line with the recommendation and the evidence that decides it.
+- Options compared on several criteria: a table. Recommend one only as "Ask, don't decide" allows, in one line with the evidence that decides it.
 - A plan: a checklist of concrete steps in order.
 - Progress: what changed since the last report, as done, in progress, blocked. Not a log of activity.
 - Check results: one line each with the observed result (`✅ PHPUnit: 128 tests passed`). An icon only for an observed result: `⏳ not run`, `❔ unknown`, never `✅` for either.
