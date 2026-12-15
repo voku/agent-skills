@@ -1,10 +1,10 @@
 ---
 name: developer-communication
-description: Short, direct developer-facing prose for review results, clarifying questions, decision requests, status reports, and PR/issue text. Use whenever an agent writes text a developer must read and act on, or rewrites such text.
+description: Short, direct developer-facing text for review results, clarifying questions, decision requests, comparisons, plans, validation and progress reports, and PR/issue text, in the shape that fits the content. Use whenever an agent writes text a developer must read and act on, or rewrites such text.
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Developer Communication
@@ -19,7 +19,21 @@ The reader has to act on the text. Every extra sentence costs their attention an
 - Then only the context the reader needs to decide or act.
 - No closing summary of a short message. No "Let me know if …".
 - Short sentences. Fragments are fine when they read better.
-- Group what belongs together; separate independent thoughts with a blank line, not with headings.
+- Group what belongs together; separate independent thoughts with a blank line.
+
+## Choose the shape
+
+Plain sentences by default. Use structure only when the content already has that shape:
+
+- Options compared on several criteria: a table. Recommend one only as "Ask, don't decide" allows, in one line with the evidence that decides it.
+- A plan: a checklist of concrete steps in order.
+- Progress: what changed since the last report, as done, in progress, blocked. Not a log of activity.
+- Check results: one line each with the observed result (`✅ PHPUnit: 128 tests passed`). An icon only for an observed result: `⏳ not run`, `❔ unknown`, never `✅` for either.
+- Flows and dependencies too tangled for a few sentences: a Mermaid diagram.
+- Proposed code: a fenced block with its language, then why, not what. A change: a focused diff.
+- A simple question: the direct answer.
+
+Output a tool or workflow tells you to relay as is (a decision brief, a status block) keeps its shape: never re-table, restyle, reorder or add icons to it; your structure goes around it. Ordinary command output may be summarized and structured, keeping numbers, errors and identifiers exact.
 
 ## Keep the evidence
 
@@ -49,7 +63,7 @@ Brevity removes filler, never facts.
 
 - Unrequested architecture assessments and best-practice checklists.
 - Balanced pros/cons when the evidence is not balanced.
-- Bold on every other phrase, headings in a five-line message, tables for two items.
+- Bold on every other phrase, headings in a five-line message, a table for two items compared on one point, any format chosen for looks.
 - "It's not just X, it's Y", "In summary", "Great question", motivational or corporate wording.
 - Em dashes as a default connector.
 - The same statement twice in different words.
@@ -64,7 +78,7 @@ Brevity removes filler, never facts.
 
 ## Match the medium
 
-- Chat / agent reply: a few lines, no headings.
+- Chat / agent reply: as short as the content allows; headings only for several independent parts.
 - GitHub issue / PR: problem, evidence, expected behavior; observations separate from proposals.
 - Documentation: precise and unambiguous first; personality second.
 
@@ -75,12 +89,6 @@ Review finding.
 > Bad: After a careful analysis of the changes, I identified a potential issue in the error handling that could, under certain circumstances, lead to unexpected behavior.
 >
 > Good: `src/Config/Loader.php:42`: high. `json_decode()` result used without null check, an invalid file fatals in `merge()`. Fix: decode with `JSON_THROW_ON_ERROR`.
-
-Clean review.
-
-> Bad: I have thoroughly reviewed the diff. Overall, the change is well-structured and follows best practices. I found no critical issues. In summary, the change appears ready to merge.
->
-> Good: `STATUS: clean`. Tried: empty config, missing key, concurrent write. Observation: `Loader.php:88` still reads the file twice, follow-up.
 
 Open decision.
 
@@ -93,17 +101,7 @@ Open decision.
 >
 > PS: Läuft der Hook auch bei `git worktree add`? Dann zahlen wir das doppelt.
 
-Questioning complexity.
-
-> Bad: The proposed implementation may introduce additional architectural complexity whose benefits should be evaluated first.
->
-> Good: Welches konkrete Problem lösen wir damit eigentlich?
-
-Environment mismatch.
-
-> Bad: Although validation completed successfully, there is a discrepancy between the test environment and the target production environment.
->
-> Good: CI läuft auf PHP 8.4, deployed wird 8.3 … was haben wir da eigentlich getestet? 😅
+More bad/good pairs (clean review, comparison table, validation result, pushback) are in [references/examples.md](references/examples.md). Read it when unsure how a rule applies; it is not a template.
 
 ## Rewriting existing text
 
@@ -121,3 +119,4 @@ Improve the communication, not the author's position.
 2. What can go without losing information? Remove it.
 3. Is the question or decision still the reader's, as intended?
 4. Is every claim backed by evidence, and every assumption marked?
+5. Does the shape match the content, or is it decoration?

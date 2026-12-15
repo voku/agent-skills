@@ -6,6 +6,15 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-15 - Developer communication: choose the shape
+
+### Changed
+
+- `developer-communication` 1.2.0 adds "Choose the shape": plain sentences stay the default, and structure is used only when the content already has that shape. That means a table for options compared on several criteria, a checklist for a plan, done/in progress/blocked for progress, one line per check with its observed result, Mermaid for flows, a language-tagged block or focused diff for code, and the direct answer for a simple question. A status icon marks only an observed result (`⏳ not run`, `❔ unknown`, never `✅`). Output a tool or workflow says to relay as is keeps its shape, while ordinary command output may be summarized with its numbers, errors and identifiers exact. Chat replies may use headings for several independent parts.
+  - The review-finding and open-decision examples stay in `SKILL.md`. The other bad/good examples moved to `skills/developer-communication/references/examples.md`, with two new ones (comparison table, validation result); `SKILL.md` links them for reading when a rule is unclear. `SKILL.md` is 6.9 KB (6.2 KB before). A draft with every example moved out (6.1 KB) lost the A/B/C decision shape in the eval. The brevity, evidence and "ask, don't decide" rules are unchanged.
+  - Context: voku/agent-loop#1840. The skill only said what to avoid, so agents writing plans, comparisons and status reports either stayed in prose or invented a layout.
+  - Evidence: the review eval re-run in `evals/developer-communication/README.md` (bare, 1.1.0, 1.2.0 on one model) and the new unprompted-presentation eval `evals/developer-communication/presentation.md`, where 1.2.0 chose a Mermaid diagram for a flow, a ✅/⏳ status list with "not run" marked as such, and a one-line answer, all without being asked. Single runs per arm.
+
 ## 2026-12-14 - Developer communication: a configured language wins
 
 ### Changed
