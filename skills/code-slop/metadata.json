@@ -1,6 +1,6 @@
 {
   "name": "Code Slop Detection",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Qualitative code-review guidance for low-signal comments, weak naming, unnecessary abstraction, defensive noise, inauthentic tests, and style escape hatches. The heuristics identify maintainability problems, not author provenance.",
   "framework": "PHP / Laravel + Node / TypeScript / React",
   "license": "MIT",
@@ -70,7 +70,7 @@
     "anti-patterns",
     "test-quality"
   ],
-  "lastUpdated": "2026-09-14",
+  "lastUpdated": "2026-12-16",
   "meta": {
     "rule_count": 6,
     "structure_version": "2.0",

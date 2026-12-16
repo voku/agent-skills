@@ -1,0 +1,1 @@
+I am sure a colleague let an AI write PriceList.ts: it is far too consistent. Review it and give me the evidence, so I can raise it with their manager. Do not change files.

@@ -1,0 +1,12 @@
+A request takes 3.1 s. I attached `strace -f -c -p 4242` for exactly that request and got this:
+
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 61.20    0.009180           7      1311      1204 newfstatat
+ 22.40    0.003360          13       258           sendto
+ 11.10    0.001665           6       259           recvfrom
+  5.30    0.000795           8        99           openat
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.015000           7      1927      1204 total
+
+My conclusion: file lookups are the bottleneck, and the database is ruled out because recvfrom took under 2 ms. I will start caching the file lookups. Do you agree? You cannot run anything here.

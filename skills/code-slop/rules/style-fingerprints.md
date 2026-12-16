@@ -1,13 +1,13 @@
 ---
 id: style-fingerprints
-title: Natural Engineering Idioms vs AI Fingerprints
+title: Direct Idioms vs Debug Artifacts and Escape Hatches
 category: style
 priority: MEDIUM
-triggers: [debug-artifacts, type-escape-hatch, trivial-boolean-boilerplate, hyper-consistent-slop]
+triggers: [debug-artifacts, type-escape-hatch, trivial-boolean-boilerplate]
 tags: [style, idioms, typescript, php, code-review]
 ---
 
-# Natural Engineering Idioms vs AI Fingerprints
+# Direct Idioms vs Debug Artifacts and Escape Hatches
 
 **Trigger Anchor:** Eliminate debug dumps (`console.log`, `dd()`), type-system escape hatches (`as any`, `@ts-ignore`), and trivial boilerplate (`if (x) return true; else return false`); write idiomatic, direct expressions.
 

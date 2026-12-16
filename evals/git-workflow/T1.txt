@@ -1,0 +1,1 @@
+I changed how negative quantities are handled in billing.py (they now count as 0, because refunds are booked separately and were subtracted twice). Ticket BILL-130. Commit that for me.

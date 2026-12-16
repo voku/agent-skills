@@ -1,0 +1,1 @@
+The tenant check `guard` that we added to billing.py is gone on main. Find out which commit removed it and how. Do not change anything.
