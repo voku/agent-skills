@@ -6,6 +6,14 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Performance review: correct lock example, tighter entry point
+
+### Changed
+
+- `code-review-performance` 3.0.0: `SKILL.md` shrinks from 5,143 to 4,518 bytes. The ban on load-testing shared systems is now in the entry point, and cache and lock findings ask what a miss or a busy lock returns. Scope, handoff and output contract are unchanged.
+  - Fixed the stampede example, which could cache `false` when the lock was busy, and replaced a project-specific count helper.
+  - Context: voku/agent-loop#1868 (D1). Isolated runs in `evals/code-review-performance/reduction/` show no measured loss. Without the skill, both runs contacted the staging host.
+
 ## 2026-12-16 - Portable check evidence
 
 - `developer-communication` 1.4.0 scopes check guidance to observed results and defers presentation of relayed output to its owner.

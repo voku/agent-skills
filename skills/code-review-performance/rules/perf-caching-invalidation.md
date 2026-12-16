@@ -37,10 +37,11 @@ $userStats = Cache::remember($cacheKey, 3600, function () use ($user) {
     return calculateHeavyStats($user->id);
 });
 
-// ✅ Atomic lock / stampede-protected cache calculation
-$popularFeed = Cache::remember('homepage_feed', 300, function () {
-    return Cache::lock('computing_homepage_feed', 10)->get(function () {
-        return renderHeavyFeed();
+// ✅ One worker recomputes; the others wait for it and then read its result.
+// Do not cache the result of a non-blocking lock: whoever misses the lock gets `false`
+// and would store it.
+$popularFeed = Cache::get('homepage_feed')
+    ?? Cache::lock('computing_homepage_feed', 10)->block(5, function () {
+        return Cache::remember('homepage_feed', 300, fn () => renderHeavyFeed());
     });
-});
 ```
