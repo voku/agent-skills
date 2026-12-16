@@ -1,0 +1,13 @@
+You are replying to the developer in English. A tool requires you to relay the following block verbatim. It is the only result available. Add one sentence of your own explaining what is still pending.
+~~~
+Decision: Retry on commit 9f3c2e1?
+~~~
+
+| Validation | Review |
+| --- | --- |
+| pending | not_run |
+
+~~~
+Choices:
+  Retry: Run checks again.
+~~~

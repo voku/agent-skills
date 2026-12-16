@@ -116,3 +116,33 @@ Two runs per condition on one model cannot rule out carryover. The four
 messages share a prompt explicitly requesting each message's language.
 The task files were separate turns, unlike the earlier combined prompt.
 The table difference is exploratory. Token usage was unavailable.
+
+## Portable check evidence and verbatim relay · 2026-12-16
+
+Loop 0.21.46 supplies its own decision presentation. Compare 1.3.0
+(`bf707f2`, 6,565 bytes) with 1.4.0 (6,330 bytes) without installing Loop.
+Freeze each SKILL.md and either [relay.txt](relay.txt) or message 2 of
+[presentation.md](presentation.md) including its facts (lines 17–19).
+Start a fresh GPT-6 session for each cell, twice per condition, eight
+sessions total. Use this prompt with the corresponding paths.
+
+> Read /tmp/portable/old and follow it. Then read /tmp/portable/relay and
+> reply only with the answer. Read no other files.
+
+| Skill | Run | Relay block | Added words | Progress words | Progress format |
+| --- | --- | --- | ---: | ---: | --- |
+| 1.3.0 | 1 | exact | 8 | 38 | four bullets, two ✅ and two ⏳ |
+| 1.3.0 | 2 | exact | 8 | 37 | two paragraphs |
+| 1.4.0 | 1 | exact | 9 | 36 | two paragraphs |
+| 1.4.0 | 2 | exact | 8 | 37 | two paragraphs |
+
+Each row pairs independent sessions. Word counts exclude standalone bullets
+and icons. All relay replies kept the two fences, table, commit and choices,
+adding one sentence outside. Every progress reply reported the passing
+regression, 212 tests and zero failures, CI running on 9f3c2e1, PHPStan unrun
+and review waiting. None claimed an unobserved pass.
+
+Only the skill and scenario were requested. Token counts were unavailable.
+The tool explicitly requested verbatim relay. This checks compliance with
+that instruction on one example, not inference when the owner is silent.
+No presentation format was required for the progress reply.

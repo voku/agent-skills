@@ -6,6 +6,11 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Portable check evidence
+
+- `developer-communication` 1.4.0 scopes check guidance to observed results and defers presentation of relayed output to its owner.
+  Context: Loop 0.21.46 supplies decision briefs. Eight isolated runs retained exact relay and distinguished unrun checks from passes (see `evals/developer-communication/README.md`).
+
 ## 2026-12-15 - Testing context pilot
 
 - `testing-best-practices` 3.0.0 keeps regression evidence, hostile guard cases,
