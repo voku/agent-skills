@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0",
+  "version": "2.3.0",
   "skill": {
     "name": "git-workflow",
-    "version": "2.0.0",
+    "version": "2.3.0",
     "description": "Git workflow guidance for atomic commits, branch lifecycle, pull requests, history hygiene, and collaboration.",
     "author": "Agent Skills Team",
     "license": "MIT",

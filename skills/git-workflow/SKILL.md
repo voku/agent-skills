@@ -4,7 +4,7 @@ description: Git best practices, branching strategies, conventional commits, PR 
 license: MIT
 metadata:
   author: agent-skills
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Git Workflow
@@ -13,7 +13,7 @@ Git best practices, conventional commit standards, branching strategies, pull re
 
 ## Metadata
 
-- **Version:** 2.1.0
+- **Version:** 2.3.0
 - **Rule Count:** 5 rules across 5 categories
 - **License:** MIT
 
@@ -51,7 +51,7 @@ Reference these guidelines when:
 - [history-hygiene.md](rules/history-hygiene.md) - Maintain a clean linear history with interactive rebase (`git rebase -i`), never force-push to shared branches, tag semantic releases (`v1.2.3`), and isolate parallel work with `git worktree`.
 
 ### 5. Collaboration & Hygiene (MEDIUM) — 1 rule
-- [collab-hygiene.md](rules/collab-hygiene.md) - Rebase frequently to prevent merge conflicts early, maintain a strict `.gitignore` free of OS/IDE artifacts, and provide actionable, respectful code reviews.
+- [collab-hygiene.md](rules/collab-hygiene.md) - Rebase frequently to prevent merge conflicts early, maintain a strict `.gitignore` free of OS/IDE artifacts, check what a merge changed even when it was conflict-free, and provide actionable, respectful code reviews.
 
 ## Conventional Commit Reference
 

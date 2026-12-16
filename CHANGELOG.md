@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Git workflow: check what a clean merge changed
+
+### Changed
+
+- `git-workflow` 2.3.0: `collab-hygiene` says to check what a conflict-free merge changed, and how to find a change a merge dropped.
+  - Context: agent-loop findings `2026-11-29.d4dd3d`, `2026-12-05.80e7b1` and `2026-12-05.94ebb4`. One merge removed code together with its 4 tests while the remaining tests passed. The hidden-history behavior was reproduced in a scratch repository.
+
 ## 2026-12-16 - Testing: prove that a guard test can fail
 
 ### Changed
