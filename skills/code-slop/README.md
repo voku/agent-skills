@@ -18,10 +18,6 @@ Use this skill for AI-assisted PR review, maintainability/taste audits, boilerpl
 4. Tie every finding to observable code and repository context.
 5. Treat the heuristics as code-quality signals, not proof that a human or an LLM authored the code.
 
-## Relationship to `technical-debt`
-
-`technical-debt` focuses on more quantitative or mechanically observable debt. `code-slop` focuses on qualitative comprehension and maintainability costs that may survive ordinary linting and tests.
-
 ## Projection Boundary
 
 Do not copy current rule IDs, counts, framework-version tables, or long worked examples into this file. If this projection disagrees with `SKILL.md` or `rules/`, follow the canonical source and repair the projection.
