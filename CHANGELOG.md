@@ -13,6 +13,15 @@ Composer releases use Git tags.
 - `testing-best-practices` 3.1.0: a guard test or "does not happen" assertion counts once it fails with the guard removed, and it asserts the precondition. `cov-regression-first` has the example and the swallowed "should have thrown" trap.
   - Context: agent-loop findings `2026-09-09.cb3e9a`, `2026-11-29.0e6b5c` and `2026-12-08.0e31bd`, three green tests that could not fail.
 
+## 2026-12-16 - Linux strace: smaller skill, safer capture
+
+### Changed
+
+- `linux-strace` 2.0.0 shrinks from 11,465 to 3,211 bytes. The command flows and syscall table are gone; safety, evidence and reporting rules stay. The example capture now starts with `-s 0`, without a syscall filter, in a private directory.
+  - Context: voku/agent-loop#1868 (D1). 38 isolated runs in `evals/linux-strace/` showed no measured loss against 1.0.0. They also caught a first candidate that proposed capturing production payloads.
+- `CONTRIBUTING.md`: an eval justifies removing guidance only if its scenarios exercise the case the guidance exists for.
+  - Context: agent-loop finding `2026-12-09.de2bed`, where a check was removed on a benchmark that never triggered it and had to be restored.
+
 ## 2026-12-16 - Portable check evidence
 
 - `developer-communication` 1.4.0 scopes check guidance to observed results and defers presentation of relayed output to its owner.
