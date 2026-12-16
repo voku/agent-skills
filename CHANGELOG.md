@@ -6,6 +6,14 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Code slop: smaller entry point, no authorship language
+
+### Changed
+
+- `code-slop` 3.0.0: `SKILL.md` shrinks from 3,853 to 2,547 bytes, and rule files are opened only for an example. Findings are one line each instead of a table.
+  - Removed wording that treated patterns as signs of AI authorship, and references to a `technical-debt` skill this catalog does not have.
+  - Context: voku/agent-loop#1868 (D1). Isolated runs in `evals/code-slop/` kept every in-scope behavior. Remarks about unrelated bugs became rarer.
+
 ## 2026-12-16 - Git workflow: smaller entry point
 
 ### Changed

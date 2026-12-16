@@ -12,7 +12,7 @@ This file is a compact routing projection. The canonical contract is `SKILL.md` 
 
 ## Ownership Boundary
 
-- `SKILL.md` owns activation, evidence/provenance boundaries, stack grounding, and review-output semantics.
+- `SKILL.md` owns activation, evidence/provenance boundaries, project grounding, and review-output semantics.
 - `rules/` owns detailed qualitative review guidance and examples.
 - the target repository owns its language versions, style conventions, architecture, test strategy, and validation commands.
 - static analyzers, linters, and test frameworks own mechanically decidable diagnostics.

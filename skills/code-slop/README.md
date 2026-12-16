@@ -4,7 +4,7 @@ Qualitative code-review guidance for low-signal comments, weak naming, unnecessa
 
 ## Canonical Source
 
-`SKILL.md` defines activation, evidence boundaries, stack grounding, and review-output semantics. The files under `rules/` contain the canonical detailed guidance. This README is a routing projection only; it must not own a second rule inventory, count, authorship heuristic catalog, or compiled example set.
+`SKILL.md` defines activation, evidence boundaries, project grounding, and review-output semantics. The files under `rules/` contain the canonical detailed guidance. This README is a routing projection only; it must not own a second rule inventory, count, authorship heuristic catalog, or compiled example set.
 
 ## When to Use
 
@@ -17,10 +17,6 @@ Use this skill for AI-assisted PR review, maintainability/taste audits, boilerpl
 3. Load only the relevant rule files for comments, naming, over-engineering, defensive balance, test authenticity, or style fingerprints.
 4. Tie every finding to observable code and repository context.
 5. Treat the heuristics as code-quality signals, not proof that a human or an LLM authored the code.
-
-## Relationship to `technical-debt`
-
-`technical-debt` focuses on more quantitative or mechanically observable debt. `code-slop` focuses on qualitative comprehension and maintainability costs that may survive ordinary linting and tests.
 
 ## Projection Boundary
 
