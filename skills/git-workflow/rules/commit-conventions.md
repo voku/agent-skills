@@ -31,8 +31,7 @@ Debounce the payment submission handler and track an in-flight submission token
 in state. Previously, users with high-latency connections could trigger multiple
 POST /api/charges requests before button disable evaluated.
 
-Fixes #412
-BREAKING CHANGE: None"
+Fixes #412"
 ```
 
 ### Format Standard
@@ -53,13 +52,18 @@ BREAKING CHANGE: None"
 | `test` | Adds or updates tests only |
 | `chore` | Build tools, dependencies, or auxiliary configuration |
 
+Write a `BREAKING CHANGE:` footer only for a real break. Release tools that follow
+Conventional Commits treat the footer itself as a breaking change, so
+`BREAKING CHANGE: None` can trigger a major release.
+
 ## Compact message contract
 
 Use the shortest subject that identifies the behavior changed. Prefer 50
 characters or fewer and never exceed 72 characters. Add a body only when the
 subject cannot carry the problem, rationale, compatibility risk, or migration
 consequence. Keep the body factual and specific to this change; omit praise,
-generic implementation narration, and generated-by/tool attribution.
+generic implementation narration, and generated-by or tool attribution,
+including co-author trailers for tools, unless the user or repository asks for it.
 
 Message guidance has no mutation authority: it must not stage files, create a
 commit, rewrite shared history, bypass hooks, or replace the target repository's

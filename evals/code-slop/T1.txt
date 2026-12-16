@@ -1,0 +1,1 @@
+Review ReportMailer.php and ReportMailerTest.php from this pull request for code quality before we merge it. CsvReportFormatter is the only formatter in the project, and nothing outside the project uses these classes. Do not change files.

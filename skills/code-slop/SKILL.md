@@ -4,62 +4,30 @@ description: Review PHP/Laravel and TypeScript/React code for qualitative mainta
 license: MIT
 metadata:
   author: agent-skills
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
 # Code Slop Detection
 
-Taste-level review for code that passes mechanical checks but still inflates comprehension cost, hides failure semantics, or weakens tests. Where `technical-debt` measures quantitative debt such as complexity or duplication, this skill focuses on qualitative review signals.
+Review for code that passes mechanical checks but costs comprehension, hides failures or weakens tests.
 
-## Evidence Boundary
+### Evidence boundary
 
-These rules are **not an authorship detector**. A flagged pattern is evidence about the code, not proof that a human or an LLM wrote it. Report the concrete maintainability problem and observable evidence; do not infer provenance from style alone.
+These rules are **not an authorship detector**. A pattern is evidence about the code, not about who or what wrote it, and consistent or clean code is not a finding. When asked to prove authorship, say that the code cannot show it and review the code.
 
-Before applying language-specific examples or tools, ground the target repository:
+Judge the diff against the surrounding project's conventions, read its manifest and tool configuration before applying a language-specific example, and let configured analyzers and tests decide what they can check. Report a finding only when you can name its concrete cost here, and do not invent findings for code that is fine. A likely bug outside this lens still gets one line, marked as such.
 
-- inspect `composer.json` and the PHP/Laravel toolchain for PHP projects;
-- inspect `package.json`, TypeScript config, and lint/test tooling for Node/React projects;
-- prefer the changed diff and surrounding project conventions over generic style expectations;
-- use configured analyzers and tests where they can mechanically verify a concern.
+### What to look for
 
-## When to Apply
+- [Comments](rules/comments-hygiene.md): narration, empty docblocks, stale placeholders. Keep comments that state a constraint or an external quirk.
+- [Naming](rules/naming-hygiene.md): placeholders, type suffixes, grab-bag names, sentence-length identifiers.
+- [Over-engineering](rules/over-eng-simplicity.md): an abstraction without a second implementation or caller, pass-through wrappers, avoidable dependencies. Check for other implementations and public consumers first.
+- [Defensive balance](rules/defensive-balance.md): swallowed failures and checks for impossible states, while real boundaries lack timeouts or recovery. A specific catch that records and rethrows is fine.
+- [Test authenticity](rules/test-authenticity.md): tests that restate the implementation through mocks, or assert nothing.
+- [Style](rules/style-fingerprints.md): debug artifacts, type-system escape hatches, trivial boilerplate.
 
-Reference this skill when:
-- reviewing an AI-assisted PR before merge;
-- auditing a repository for boilerplate-heavy or low-signal code patterns;
-- hardening a team's code-review checklist;
-- refactoring bloated services or noisy test suites.
+Open a rule only when you need its example.
 
-## Canonical Rule Boundaries
+### Output
 
-### Comments
-- [comments-hygiene.md](rules/comments-hygiene.md) - Strip line-by-line narration, empty docblocks, closing-brace labels, and stale placeholders; reserve comments for non-obvious why/context.
-
-### Naming
-- [naming-hygiene.md](rules/naming-hygiene.md) - Prefer concise intention-revealing names over generic placeholders, redundant type suffixes, vague grab-bag names, or sentence-length identifiers.
-
-### Over-engineering
-- [over-eng-simplicity.md](rules/over-eng-simplicity.md) - Reject abstractions without demonstrated polymorphic or reuse pressure, pass-through wrappers, and dependency sprawl.
-
-### Defensive Balance
-- [defensive-balance.md](rules/defensive-balance.md) - Avoid swallowing failures or defending impossible states while missing real boundary protections such as timeouts and explicit recovery semantics.
-
-### Test Authenticity
-- [test-authenticity.md](rules/test-authenticity.md) - Test observable behavior, boundaries, and state changes instead of reproducing implementation logic through mocks.
-
-### Style Fingerprints
-- [style-fingerprints.md](rules/style-fingerprints.md) - Remove debug artifacts, type-system escape hatches, and trivial boilerplate that obscures intent.
-
-## Review Output
-
-When useful, summarize findings in a ledger:
-
-| File | Verdict | Evidence | Suggested action |
-|------|---------|----------|------------------|
-| `path/to/file` | CLEAN / SUSPICIOUS / INFLATED / CRITICAL | Concrete observed pattern | Smallest corrective action |
-
-Verdicts are review prioritization aids, not provenance claims. Prefer the underlying findings over a score when the score would imply more certainty than the evidence supports.
-
-## How to Use
-
-Read only the rule files relevant to the current change. Keep findings tied to concrete code, repository conventions, and mechanical evidence where available. `README.md`, `AGENTS.md`, and `metadata.json` are supporting projections; if they disagree with this file or `rules/`, follow the canonical source and repair the projection.
+One line per finding, most costly first: `path:line: problem and its cost. Smallest fix.` Finish with a verdict per file (CLEAN / SUSPICIOUS / INFLATED / CRITICAL) only when it helps to prioritize several files.
