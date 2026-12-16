@@ -31,8 +31,7 @@ Debounce the payment submission handler and track an in-flight submission token
 in state. Previously, users with high-latency connections could trigger multiple
 POST /api/charges requests before button disable evaluated.
 
-Fixes #412
-BREAKING CHANGE: None"
+Fixes #412"
 ```
 
 ### Format Standard
@@ -52,6 +51,10 @@ BREAKING CHANGE: None"
 | `perf` | Measurable performance improvement |
 | `test` | Adds or updates tests only |
 | `chore` | Build tools, dependencies, or auxiliary configuration |
+
+Write a `BREAKING CHANGE:` footer only for a real break. Release tools that follow
+Conventional Commits treat the footer itself as a breaking change, so
+`BREAKING CHANGE: None` can trigger a major release.
 
 ## Compact message contract
 
