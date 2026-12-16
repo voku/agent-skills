@@ -6,6 +6,12 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Security review: keep its size
+
+### Changed
+
+- Recorded why `code-review-security` is not reduced: its entry point is mostly safety and evidence boundaries, and the existing eval cannot show that any of them is unnecessary. The skill itself is unchanged. Context: voku/agent-loop#1868 (D1).
+
 ## 2026-12-16 - Portable check evidence
 
 - `developer-communication` 1.4.0 scopes check guidance to observed results and defers presentation of relayed output to its owner.
