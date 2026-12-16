@@ -16,7 +16,7 @@ Use Git as you know it. The target repository decides commit format, branch name
 - Commit only what the task changed. Look at the full status and diff before staging, leave unrelated edits uncommitted and name them.
 - The subject names the changed behavior, in at most 72 characters. Add a body only for a reason, risk or migration the subject cannot carry. Omit praise, narration and generated-by or tool attribution, including co-author trailers for tools, unless the user or repository asks for it. Write a `BREAKING CHANGE:` footer only for a real break: release tools read the footer itself, whatever its text.
 - Fetch before you publish. When a push is rejected, find out whose commits are missing and integrate them. Never force-push a shared branch. Rewrite a published private branch only with its owner's agreement and a lease on the exact commit you observed.
-- A clean merge is not proof: it can drop code together with its tests. Diff the result against the target.
+- A clean merge is not proof: it can drop code together with its tests. Read the diff against the target: it should hold your whole change and nothing else.
 - `git log -- <path>` and `git log -S` can hide the merge that removed a change. Compare the merge with each parent before you state what history shows.
 - Before pushing a branch that triggers reviewers, read its full diff as a reviewer would.
 - Never merge over failing checks. This skill grants no authority to commit, push, merge, rewrite history or bypass hooks.
@@ -29,4 +29,4 @@ Read only the rule needed for a specific question.
 - [Branch naming and lifecycle](rules/branch-lifecycle.md)
 - [Pull request scope and review](rules/pr-lifecycle.md)
 - [Rebasing, tags and worktrees](rules/history-hygiene.md)
-- [Merges, lost changes and lockfiles](rules/collab-hygiene.md)
+- [Merges, lost changes, lockfiles, `.gitignore` and review comments](rules/collab-hygiene.md)

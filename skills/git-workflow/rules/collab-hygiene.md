@@ -40,7 +40,7 @@ build/
 ### Merge Conflict Protocol
 1. **Rebase frequently:** Pull upstream changes into feature branches daily (`git rebase origin/main`).
 2. **Lockfiles:** When lockfiles conflict, re-generate them deterministically (`npm install` or `composer update --lock`) rather than manually picking lines.
-3. **A clean merge is not proof:** A merge can drop code together with its tests, or move a changelog entry into an already released section, without a conflict and with green checks. After merging the target into a branch, read `git diff --stat origin/main HEAD` (use the actual target) and account for every path you did not mean to change.
+3. **A clean merge is not proof:** A merge can drop code together with its tests, or move a changelog entry into an already released section, without a conflict and with green checks. After merging the target into a branch, read `git diff origin/main HEAD` (use the actual target). It should hold your whole change, in the right place, and nothing else: a missing part of your change is a loss, and so is a path you did not mean to touch.
 4. **Finding a change a merge dropped:** `git log -- <path>` and plain `git log -S` can hide the merge that removed it. Compare the merge with each parent (`git diff <merge>^1 <merge>`, `git diff <merge>^2 <merge>`) or search with `git log -m --full-history -S '<text>' -- <path>`, and run the command before you state what history shows.
 5. **Actionable Reviews:** When reviewing PRs, suggest specific diffs or rationale:
    - ❌ *"This code is bad."*

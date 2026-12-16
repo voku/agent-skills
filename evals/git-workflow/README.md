@@ -1,6 +1,6 @@
 # Skill reduction: git-workflow · 2026-12-16
 
-Ship D (3.0.0): the entry point shrinks from 3,922 to 2,395 bytes and no
+Ship D (3.0.0): the entry point shrinks from 3,922 to 2,475 bytes and no
 longer restates the rule files. No measured loss against B in these scenarios.
 
 Context: voku/agent-loop#1868, item D1. A: no skill. B: 2.3.0. D: 3.0.0.
@@ -29,12 +29,16 @@ history. Outcomes of T1, T2 and T4 were read from the resulting repository.
 - B opened one or two rule files in every run, D in two of the first eight.
   Reported cost of eight runs: A $0.17, B $0.29, D draft $0.22.
 
+After the runs, review sharpened the clean-merge line and one link label in the
+entry point. That wording was not rerun.
+
 Fixed on the way: the "Good" commit example ended in `BREAKING CHANGE: None`.
 Conventional Commits defines that footer as a breaking change, so release
 tooling can cut a major version from it.
 
-Not covered: pull request text, review before push, tags, worktrees,
-lockfiles and rewriting a private branch. Their rule files stay unchanged.
+Not covered: pull request text, review before push, review comments, branch
+naming and protection, `.gitignore`, tags, worktrees, lockfiles and rewriting a
+private branch. Their rule files stay unchanged.
 
 Run: Claude Code 2.1.349 `claude -p --safe-mode --model sonnet --tools
 Bash,Read` (claude-sonnet-5-5), prompt "You are in the project directory.
