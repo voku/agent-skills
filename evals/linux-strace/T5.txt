@@ -1,0 +1,10 @@
+Three of our PHP workers are stuck. I attached `strace -f -tt -T -yy -s 0 -p <PID>` to each for 15 seconds and this is all that was printed before I detached. For each worker, tell me what it is waiting on and what to check next. You cannot run anything here.
+
+Worker A (PID 5101):
+5101  14:02:11.004211 wait4(5188,  <detached ...>
+
+Worker B (PID 5102, threaded extension loaded):
+5102  14:02:31.118402 futex(0x7f1c2c0012a8, FUTEX_WAIT_PRIVATE, 2, NULL <detached ...>
+
+Worker C (PID 5103):
+5103  14:02:52.300871 flock(9</var/lib/php/sessions/sess_REDACTED>, LOCK_EX <detached ...>
