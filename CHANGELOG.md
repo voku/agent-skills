@@ -10,7 +10,7 @@ Composer releases use Git tags.
 
 ### Changed
 
-- `code-slop` 3.0.0: `SKILL.md` shrinks from 3,853 to 2,461 bytes, and rule files are opened only for an example. Findings are one line each instead of a table.
+- `code-slop` 3.0.0: `SKILL.md` shrinks from 3,853 to 2,547 bytes, and rule files are opened only for an example. Findings are one line each instead of a table.
   - Removed wording that treated patterns as signs of AI authorship, and references to a `technical-debt` skill this catalog does not have.
   - Context: voku/agent-loop#1868 (D1). Isolated runs in `evals/code-slop/` kept every in-scope behavior. Remarks about unrelated bugs became rarer.
 

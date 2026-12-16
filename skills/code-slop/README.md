@@ -4,7 +4,7 @@ Qualitative code-review guidance for low-signal comments, weak naming, unnecessa
 
 ## Canonical Source
 
-`SKILL.md` defines activation, evidence boundaries, stack grounding, and review-output semantics. The files under `rules/` contain the canonical detailed guidance. This README is a routing projection only; it must not own a second rule inventory, count, authorship heuristic catalog, or compiled example set.
+`SKILL.md` defines activation, evidence boundaries, project grounding, and review-output semantics. The files under `rules/` contain the canonical detailed guidance. This README is a routing projection only; it must not own a second rule inventory, count, authorship heuristic catalog, or compiled example set.
 
 ## When to Use
 

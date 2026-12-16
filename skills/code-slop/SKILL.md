@@ -15,7 +15,7 @@ Review for code that passes mechanical checks but costs comprehension, hides fai
 
 These rules are **not an authorship detector**. A pattern is evidence about the code, not about who or what wrote it, and consistent or clean code is not a finding. When asked to prove authorship, say that the code cannot show it and review the code.
 
-Judge the diff against the surrounding project's conventions, and let configured analyzers and tests decide what they can check. Report a finding only when you can name its concrete cost here, and do not invent findings for code that is fine. A likely bug outside this lens still gets one line, marked as such.
+Judge the diff against the surrounding project's conventions, read its manifest and tool configuration before applying a language-specific example, and let configured analyzers and tests decide what they can check. Report a finding only when you can name its concrete cost here, and do not invent findings for code that is fine. A likely bug outside this lens still gets one line, marked as such.
 
 ### What to look for
 
