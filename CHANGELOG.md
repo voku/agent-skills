@@ -6,6 +6,14 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Git workflow: smaller entry point
+
+### Changed
+
+- `git-workflow` 3.0.0: `SKILL.md` shrinks from 3,922 to 2,475 bytes and puts the target repository's own conventions first. The rule files stay.
+  - Fixed the "Good" commit example, which ended in `BREAKING CHANGE: None`. Release tools read that footer as a breaking change.
+  - Context: voku/agent-loop#1868 (D1). Isolated runs in `evals/git-workflow/` show no measured loss against 2.3.0.
+
 ## 2026-12-16 - Git workflow: check what a clean merge changed
 
 ### Changed
