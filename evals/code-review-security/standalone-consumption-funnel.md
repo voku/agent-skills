@@ -148,7 +148,7 @@ A detection benefit needs a different fixture: larger, with defects that depend 
 voku/agent-loop#1868 (D1) lists this skill as a high-risk reduction candidate. It is not reduced:
 
 - In the loaded cells above, agents followed the contract from `SKILL.md` alone and opened no rule file, so trimming `rules/` would not have saved loaded context there. Other models may open them.
-- `SKILL.md` (4.9 KB) is almost entirely evidence, authority and output boundaries, which stay unless an eval proves otherwise.
+- `SKILL.md` (4.9 KB) is about half scope, evidence, authority and output boundaries, which stay unless an eval proves otherwise.
 - This fixture is at the native detection ceiling, so it cannot show that a removed line was unnecessary.
 
-Reopen it with a fixture that is below that ceiling. The analogous boundary in `code-review-performance`, no probes against shared systems, did change behavior in its own eval, which is a reason to keep this one.
+Reopen it with a fixture that is below that ceiling. The analogous boundary in `code-review-performance`, no probes against shared systems, did change behavior in [its own eval](../code-review-performance/reduction/README.md), which is a reason to keep this one.

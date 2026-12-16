@@ -10,7 +10,7 @@ Composer releases use Git tags.
 
 ### Changed
 
-- Recorded why `code-review-security` is not reduced: its entry point is mostly safety and evidence boundaries, and the existing eval cannot show that any of them is unnecessary. The skill itself is unchanged. Context: voku/agent-loop#1868 (D1).
+- Recorded why `code-review-security` is not reduced: about half of its entry point is safety and evidence boundaries, and the existing eval cannot show that any of them is unnecessary. The skill itself is unchanged. Context: voku/agent-loop#1868 (D1).
 
 ## 2026-12-16 - Portable check evidence
 
