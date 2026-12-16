@@ -37,6 +37,8 @@ Use these questions as a decision contract:
 
 A skill must earn its context cost. Durable decision rules, evidence contracts, review lenses, safety boundaries, and hard-won failure patterns are stronger candidates than encyclopedic reference material.
 
+When an eval is the reason to remove guidance, check that its scenarios exercise the case the guidance exists for. A null result on tasks that never trigger a rule says nothing about that rule: record it as not covered and keep the rule, or add the missing scenario.
+
 Do not add lifecycle metadata merely to classify prose. First prove a real consumer needs machine-readable lifecycle data. A smaller skill catalog with sharper ownership is preferable to preserving every historical rule forever.
 
 ## Adding or Updating a Skill
