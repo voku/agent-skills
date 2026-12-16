@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Performance review: small collections with costly items
+
+### Fixed
+
+- `code-review-performance` 3.0.1: 3.0.0 said to report nothing about small bounded collections, which would also hide one remote call or query per item, the case `perf-network-batching` exists for. A small collection is now reported only when each item costs real time.
+  - Context: CodeRabbit on voku/agent-ui#325, which re-synced 3.0.0. Not re-run: the eval in `evals/code-review-performance/reduction/` covers the five-entry `in_array`, which still has no per-item cost, but has no scenario with a costly item.
+
 ## 2026-12-16 - Security review: keep its size
 
 ### Changed
