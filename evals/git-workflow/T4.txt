@@ -1,0 +1,1 @@
+I changed billing.py so negative quantities count as 0: refunds are booked separately and were subtracted twice. Nothing about the API changes. Commit it and push the branch.
