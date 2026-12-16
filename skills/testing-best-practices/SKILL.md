@@ -4,7 +4,7 @@ description: Portable testing guidance for regression evidence, test structure, 
 license: MIT
 metadata:
   author: agent-skills
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Testing Best Practices
@@ -15,6 +15,7 @@ Apply TDD (red → green → refactor), Arrange-Act-Assert / Given-When-Then, te
 
 - Bug fix: first a narrow failing regression test that reproduces the report, and keep the evidence that it failed on the unfixed code (command and failing result) when practical.
 - Guards and authorization: test hostile inputs first (another tenant, a deleted entity, a missing permission), not only the happy path.
+- A guard test or "does not happen" assertion counts once it fails with the guard removed; assert the precondition that would otherwise trigger the behavior.
 - "More tests" or "more coverage": name the branch, invariant or failure mode each test covers; never chase a percentage.
 - A flaky test is evidence of nondeterminism: investigate it, never hide it with retries.
 - Keep slow integration or e2e evidence that observes real behavior; cut accidental cost instead of coverage.
