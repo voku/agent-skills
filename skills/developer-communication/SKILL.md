@@ -4,7 +4,7 @@ description: Short, direct developer-facing text for review results, clarifying 
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Developer Communication
@@ -28,12 +28,12 @@ Plain sentences by default. Use structure only when the content already has that
 - Options compared on several criteria: a table. Recommend one only as "Ask, don't decide" allows, in one line with the evidence that decides it.
 - A plan: a checklist of concrete steps in order.
 - Progress: what changed since the last report, as done, in progress, blocked. Not a log of activity.
-- Check results: one line each with the observed result (`✅ PHPUnit: 128 tests passed`). An icon only for an observed result: `⏳ not run`, `❔ unknown`, never `✅` for either.
+- Checks you ran: give each observed result with its evidence. Distinguish pending, unrun and unknown checks from passes.
 - Flows and dependencies too tangled for a few sentences: a Mermaid diagram.
 - Proposed code: a fenced block with its language, then why, not what. A change: a focused diff.
 - A simple question: the direct answer.
 
-Output a tool or workflow tells you to relay as is (a decision brief, a status block) keeps its shape: never re-table, restyle, reorder or add icons to it; your structure goes around it. Ordinary command output may be summarized and structured, keeping numbers, errors and identifiers exact.
+Respect the tool’s output contract. Summarize ordinary command output with numbers, errors and identifiers intact.
 
 ## Keep the evidence
 
