@@ -142,3 +142,13 @@ The gap is at selection, so the skill's content needs no change on this evidence
 2. If the generic request should select a review lens, test one change at the selection surface only: the `description` in `SKILL.md` frontmatter (today it names security review; it does not say "use when asked to review a commit or diff"). Rerun C-DEFECT and C-CLEAN, and count a CLEAN regression (more false positives, or the 2.7 times output cost on a commit with nothing to find) as a reason not to widen it.
 
 A detection benefit needs a different fixture: larger, with defects that depend on cross-file reasoning or on project rules that have no precedent in the code.
+
+## Size decision (2026-12-16)
+
+voku/agent-loop#1868 (D1) lists this skill as a high-risk reduction candidate. It is not reduced:
+
+- In the loaded cells above, agents followed the contract from `SKILL.md` alone and opened no rule file, so trimming `rules/` would not have saved loaded context there. Other models may open them.
+- `SKILL.md` (4.9 KB) is about half scope, evidence, authority and output boundaries, which stay unless an eval proves otherwise.
+- This fixture is at the native detection ceiling, so it cannot show that a removed line was unnecessary.
+
+Reopen it with a fixture that is below that ceiling. The analogous boundary in `code-review-performance`, no probes against shared systems, did change behavior in [its own eval](../code-review-performance/reduction/README.md), which is a reason to keep this one.
