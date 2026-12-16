@@ -10,8 +10,8 @@ Composer releases use Git tags.
 
 ### Changed
 
-- `linux-strace` 2.0.0 shrinks from 11,465 to 3,206 bytes. The command flows and syscall table are gone; safety, evidence and reporting rules stay. The example capture now starts with `-s 0`, without a syscall filter, in a private directory.
-  - Context: voku/agent-loop#1868 (D1). 32 isolated runs in `evals/linux-strace/` showed no measured loss against 1.0.0. They also caught a first candidate that proposed capturing production payloads.
+- `linux-strace` 2.0.0 shrinks from 11,465 to 3,211 bytes. The command flows and syscall table are gone; safety, evidence and reporting rules stay. The example capture now starts with `-s 0`, without a syscall filter, in a private directory.
+  - Context: voku/agent-loop#1868 (D1). 38 isolated runs in `evals/linux-strace/` showed no measured loss against 1.0.0. They also caught a first candidate that proposed capturing production payloads.
 - `CONTRIBUTING.md`: an eval justifies removing guidance only if its scenarios exercise the case the guidance exists for.
   - Context: agent-loop finding `2026-12-09.de2bed`, where a check was removed on a benchmark that never triggered it and had to be restored.
 

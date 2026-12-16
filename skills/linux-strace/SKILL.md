@@ -20,8 +20,8 @@ Change code only after the trace supports a concrete bottleneck.
 
   ```bash
   umask 077
-  trace_dir="$(mktemp -d "${TMPDIR:-/tmp}/strace.XXXXXX")"
-  timeout --signal=INT 15s strace -f -ttt -T -yy -s 0 -o "$trace_dir/trace" -p <PID>
+  trace_dir="$(mktemp -d "${TMPDIR:-/tmp}/strace.XXXXXX")" &&
+    timeout --signal=INT 15s strace -f -ttt -T -yy -s 0 -o "$trace_dir/trace" -p <PID>
   ```
 
 - `-s 0` keeps most payload bytes out; paths and addresses remain. Raise it, or dump payloads (`-e read=`, `-e write=`), only for one known descriptor and only when the question needs content.
