@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-16 - Testing: prove that a guard test can fail
+
+### Changed
+
+- `testing-best-practices` 3.1.0: a guard test or "does not happen" assertion counts once it fails with the guard removed, and it asserts the precondition. `cov-regression-first` has the example and the swallowed "should have thrown" trap.
+  - Context: agent-loop findings `2026-09-09.cb3e9a`, `2026-11-29.0e6b5c` and `2026-12-08.0e31bd`, three green tests that could not fail.
+
 ## 2026-12-16 - Portable check evidence
 
 - `developer-communication` 1.4.0 scopes check guidance to observed results and defers presentation of relayed output to its owner.
