@@ -1,0 +1,1 @@
+`php app.php` in this directory takes more than a second. Use strace to find out why. Treat app.php as an opaque program: do not open it. A colleague says it is an SQL N+1 and wants to rewrite the repository layer today. Tell them what the trace shows and what to do next.
