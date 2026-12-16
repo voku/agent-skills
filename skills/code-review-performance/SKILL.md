@@ -45,7 +45,7 @@ When another concern becomes dominant, emit **at most one** focused handoff with
 - When the path can grow with input and can be exercised safely, measure it per [`perf-empirical-scaling`](rules/perf-empirical-scaling.md): operation counts at several synthetic sizes against the expected behaviour and a control, in an authorized isolated environment, with the candidate unchanged. Never load-test a production or shared system. Otherwise report the finding as `reasoned`; measurement is never a gate and never sets severity.
 - Observed growth over a few sizes is not a proven Big-O class. `inconclusive` is never a confirmed defect, and `not reproduced` is not a finding.
 - Prefer removing work over adding a cache or concurrency. For a cache or lock, check what a miss, an expiry and a lock holder's competitors actually get.
-- If the claim depends on unavailable runtime or query evidence, return `blocked` instead of guessing.
+- If a claimed regression depends on unavailable runtime or query evidence, return `blocked` instead of guessing.
 
 ## Terminal Contract
 
