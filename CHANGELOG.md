@@ -6,6 +6,12 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-18 - Composer archive: catalog only
+
+### Changed
+
+- The Composer dist archive ships `skills/`, `README.md`, `CHANGELOG.md`, `LICENSE` and `composer.json` only. `docs/`, `evals/`, `tools/`, agent instructions (`AGENTS.md`, `CLAUDE.md`, `.claude/`) and the contributor and security policies are no longer installed into `vendor/`. voku/agent-loop reads only `skills/<id>/SKILL.md` and the skill directories from the installed package.
+
 ## 2026-12-16 - Performance review: small collections with costly items
 
 ### Fixed
