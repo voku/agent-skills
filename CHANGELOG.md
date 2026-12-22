@@ -6,6 +6,13 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-22 - Valid YAML in every skill header
+
+### Fixed
+
+- `code-slop` 3.0.1: its description contained an unquoted `: `, which is invalid YAML. Claude Code and Codex load it anyway; a strict YAML parser rejects it. Nothing else in the skill changed.
+- CI now fails when an unquoted skill description contains `: `.
+
 ## 2026-12-18 - Composer archive: catalog only
 
 ### Changed

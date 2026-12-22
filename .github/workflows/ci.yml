@@ -121,6 +121,9 @@ jobs:
                           skill_names.add(name)
                   if line.startswith("description:"):
                       desc_found = True
+                      description = line.split(":", 1)[1].strip()
+                      if description[:1] not in ('"', "'", ">", "|") and ": " in description:
+                          errors.append(f"{entry}/SKILL.md description contains ': ' and is not quoted, which is invalid YAML")
               if not name_found:
                   errors.append(f"{entry}/SKILL.md is missing name in frontmatter")
               if not desc_found:
