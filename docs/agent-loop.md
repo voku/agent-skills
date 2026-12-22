@@ -8,8 +8,8 @@ With the Composer install, configure the existing `.agent-loop/init.json` skill 
 }
 ```
 
-Then run `vendor/bin/agent-loop setup install-assets --agent=all --dry-run` and apply the
-projection only after reviewing the proposed changes.
+Then run `vendor/bin/agent-loop setup install-assets --agent=all --dry-run` (agent-loop 0.20.108
+or newer) and apply the projection only after reviewing the proposed changes.
 
 Governed workflow prompt recipes are not sourced from this catalog. The intended ownership shape
 is:
