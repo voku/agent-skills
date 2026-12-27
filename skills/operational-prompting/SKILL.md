@@ -4,7 +4,7 @@ description: Repo-owned operational prompting for coding agents. Use when design
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Operational Prompting
@@ -85,14 +85,14 @@ Examples:
 ## Start here
 - `README.md` for product behavior
 - `.github/copilot-instructions.md` for repo-wide rules
-- `src/` for implementation
 - `tests/` for behavioral expectations
 
-## Before editing
-- Read the smallest affected file set first
-- Run: composer test
-- Run: composer phpstan
-- Stop and ask if requirements conflict or the validation command is missing
+## Larger changes
+- State the goal in one sentence. Name the detail that would make the user reject the result and how to check it.
+- Honor agreed checkpoints. Find missing checks in project docs or CI. Make reversible choices within scope and flag assumptions at handoff. Ask only for unresolved decisions that affect scope, safety or authority. Continue independent work.
+- Compare the first usable result with the target. Fix mismatches and repeat the affected check after each change.
+- For consequential work, when permitted, give a fresh reviewer the request, result and evidence. Ask what could still be wrong. Verify findings. Label self-review honestly.
+- Point the user to the highest-risk detail to inspect, with expected behavior and any checks you could not run.
 ```
 
 ### Manual Operation Contract
