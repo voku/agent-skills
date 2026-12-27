@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "skill": {
     "name": "operational-prompting",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Repo-owned operational prompting, instruction hierarchy, task boundaries, validation evidence, portable Agent Skills guidance, and tool-owner boundaries",
     "author": "Agent Skills Team",
     "license": "MIT",
