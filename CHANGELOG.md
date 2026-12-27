@@ -6,6 +6,10 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-27 - Project checkpoints
+
+- `operational-prompting` 2.1.0 replaces fixed Composer commands in the repository example with project checks, agreed review points and a focused handoff. See `evals/operational-prompting/README.md` for eight isolated simulations.
+
 ## 2026-12-22 - Valid YAML in every skill header
 
 ### Fixed
