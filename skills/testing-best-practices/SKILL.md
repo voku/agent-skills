@@ -4,12 +4,12 @@ description: Portable testing guidance for regression evidence, test structure, 
 license: MIT
 metadata:
   author: agent-skills
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 
 # Testing Best Practices
 
-Apply TDD (red → green → refactor), Arrange-Act-Assert / Given-When-Then, test isolation, test doubles at stable seams and minimal test data as you know them. Use the target repository's existing framework, layout, fixtures, CI tiers, database and environment setup, validation commands and acceptance criteria, and pick the cheapest test scope that proves the change. Add no new framework, mocking library, coverage threshold or suite taxonomy.
+Apply TDD (red → green → refactor), Arrange-Act-Assert / Given-When-Then, test isolation, test doubles at stable seams and minimal test data as you know them. Use the target repository's existing framework, layout, fixtures, CI tiers, database and environment setup, validation commands and acceptance criteria, and pick the cheapest test scope and collaborator strategy that still supports what the test claims. Add no new framework, mocking library, coverage threshold or suite taxonomy.
 
 ### Do differently
 

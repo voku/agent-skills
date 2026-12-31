@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "skill": {
     "name": "php-static-analysis",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Implementation guidance for making PHP code provably typed under a strict static analyzer.",
     "author": "Agent Skills Team",
     "license": "MIT",
