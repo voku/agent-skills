@@ -6,6 +6,10 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2026-12-31 - One instruction file per skill
+
+- Six skills drop the `AGENTS.md` beside their `SKILL.md`, which repeated it: `code-slop`, `dogfood-closeout-classification`, `git-workflow`, `php-static-analysis`, `simulated-user-testing` and `testing-best-practices`. Rules that stood only there moved into `SKILL.md`: validation before a merge, the repository-policy limit on force-with-lease, keeping the evidence of a change over a clean history, the repository's test environment and acceptance criteria, and reporting only observed analyzer results.
+
 ## 2026-12-27 - Project checkpoints
 
 - `operational-prompting` 2.1.0 replaces fixed Composer commands in the repository example with project checks, agreed review points and a focused handoff. See `evals/operational-prompting/README.md` for eight isolated simulations.
