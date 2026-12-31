@@ -1,7 +1,5 @@
 # Operational Prompting — Agent Projection
 
-**Version:** 2.0.0  
-**Rules:** 4 consolidated rules  
 **License:** MIT
 
 This file is a compact projection for agents. The canonical contract is `SKILL.md` plus the files under `rules/`. Do not add independent operational semantics here.
