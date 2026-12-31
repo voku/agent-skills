@@ -1,8 +1,6 @@
 # Operational Prompting
 
-Repo-owned operational prompting for coding agents. 4 consolidated rules across 4 categories.
-
-**Version:** 2.0.0
+Repo-owned operational prompting for coding agents.
 
 ## Overview
 

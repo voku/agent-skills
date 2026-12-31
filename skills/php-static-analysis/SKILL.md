@@ -4,7 +4,7 @@ description: Implementation guidance for making PHP code provably typed under a 
 license: MIT
 metadata:
   author: Agent Skills Team
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # PHP Static Analysis
@@ -46,4 +46,4 @@ Reference these guidelines when:
 
 ## Output Format
 
-State, per finding: the analyzer message, the real cause (wrong contract or missing proof), the chosen fix at its owning layer, and the command that verified it. Claim a pass only after observing the analyzer's exit code on the changed scope.
+State, per finding: the analyzer message, the real cause (wrong contract or missing proof), the chosen fix at its owning layer, and the command that verified it. Use the repository's configured analyzer command. Report only observed results, and claim a pass only after observing the analyzer's exit code on the changed scope. Open only the rule files for the error at hand.
