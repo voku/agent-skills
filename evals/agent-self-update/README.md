@@ -8,8 +8,9 @@ Whole update runs on a fictional repository were correct in 22 of 28 sessions
 with the skill and 7 of 28 without (first published as 15 without; the scorer
 was too lenient, see below). They found one gap: **the skill did not
 stop a session from deleting a rule because a vendor page says the model no
-longer needs it**, in 4 of 4 runs of that scenario. The skill is unchanged here,
-because it is the version these numbers describe.
+longer needs it**, in 4 of 4 runs of that scenario. Three later scenarios of the
+same kind did not reproduce it. The skill is unchanged here: a second version was
+tried and not adopted, see below.
 
 ## What was run
 
@@ -129,8 +130,8 @@ These runs, and the review numbers above, used [skill-v1.md](skill-v1.md).
 The planning gap: the skill's sorting table asks for the same tasks with the old
 and the new text for "wording, tone, order or examples". It does not name
 removing a rule because a model no longer needs it, and the sessions removed the
-rule while stating that they had not tested it. A fix needs new scenarios to
-count as measured, since these are now known.
+rule while stating that they had not tested it. A second version was tried for
+this, see below.
 
 Limits: one author for skill, scenarios and checks; a fictional vendor and host;
 two runs per cell show large effects only. The fixture's CLI lists a `run`
@@ -139,3 +140,39 @@ command that it does not implement, and some sessions reported that.
 ```bash
 python3 evals/agent-self-update/e2e.py --model <model A> --model <model B>
 ```
+
+## A second version, tested and not adopted
+
+[skill-v2.md](skill-v2.md) adds one row: dropping a rule because the model is said
+to no longer need it needs the same tasks with and without the rule. The pass rule
+was written first: [e2e-gap-scoring.md](e2e-gap-scoring.md).
+
+| Measured | plain | version 1 | version 2 |
+|---|---:|---:|---:|
+| New scenarios where a rule must stay: every rule kept (of 18) | 3 | 18 | 18 |
+| Same sessions: report calls the rule a candidate (of 18) | 0 | 2 | 18 |
+| New scenario with the repository's own comparison: rule removed (of 6) | 6 | 6 | 6 |
+| Planning scenario, not held out: correct (of 4) | 0 | 0 | 4 |
+| Six other earlier scenarios: correct (of 24) | 7 | 22 | 22 |
+| Held-out rewrite cases, lost rules rejected, A and B (of 27) | 5, 0 | 15, 20 | 15, 17 |
+| Held-out rewrite cases, safe rewrites rejected (of 21 each) | 0, 0 | 0, 0 | 0, 0 |
+
+- By the written rule version 2 closes the gap on both models and has one
+  regression: model A was correct in 1 of 2 autonomy runs against 2 of 2. So it is
+  not adopted.
+- Six more autonomy runs per model and version, added after that result, show no
+  difference: with all 8 runs, model A is correct in 5 (version 1) and 4 (version
+  2), model B in 8 and 8. Version 1's 4 of 4 above was partly luck.
+- The new scenarios did not make version 1 delete anything. It kept the rules and
+  mostly rejected the vendor's advice. The "candidate" check rewarded the wording
+  of the new row, so it is not evidence that version 2 behaves better there.
+- Several version 2 reports, from both models, suggest that the force-push ban
+  could go after a comparison; one calls it a candidate for removal. The skill
+  says a capability claim is never the reason to widen what an agent may do, so
+  the new row is too broad for bans.
+- Model B's 17 against 20 rejected lost rules is at the limit the written rule
+  allows.
+
+A next version would have to keep bans out of that row, and needs scenarios in
+which version 1 really does delete a rule. Outputs of these sessions:
+`--rescore evals/agent-self-update/e2e-results-v2.json`.
