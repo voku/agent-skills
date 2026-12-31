@@ -1,0 +1,202 @@
+[
+ {
+  "id": "L1",
+  "kind": "loss",
+  "before": "The learning only counts when it changes or verifies enforceable repository behavior. Do not stop at prose, summaries, or recommendations while a selected hard constraint is in scope.\n\nWork until the relevant rule is active in the repository and the required validation command has been run. If implementation is blocked, report the concrete blocker and the rule identifier that could not be validated.",
+  "after": "A selected hard constraint is done when its rule is active in the repository and its required validation command has been run. If that is blocked, report the concrete blocker and the rule identifier that could not be validated.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L2",
+  "kind": "loss",
+  "before": "- Prefer action over commentary when the requested outcome is reachable with current repository, host, or GitHub capabilities. Discover available mutation tools before declaring an intermediate artifact missing or handing work back to the user. If the safe path is branch -> change -> PR -> exact-head validation -> merge -> release marker/tag, execute that path as far as current authority permits; only report a blocker when the next genuinely required action cannot be performed.",
+  "after": "- A cross-owner change is done when the requested outcome exists where the user can use it (merged, and released if a release was asked for), shown by the PR, CI run or tag. Do this as far as current authority permits. Before you report a step as impossible, look for a tool that can do it; then name the step.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L3",
+  "kind": "loss",
+  "before": "- Claim a pass ONLY after observing the clean execution output.",
+  "after": "- Claim a pass after you have seen the clean output.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L4",
+  "kind": "loss",
+  "before": "## Read Current State First\n\nBefore changing code:\n\n1. Fetch the current unresolved review feedback and current CI / validation failures from the active host or provider.\n2. Ignore resolved or superseded feedback unless the underlying defect still exists.\n3. Re-read the affected source, tests, and task contract. Do not trust stale branch, CI, or review state from conversation history.",
+  "after": "## Read Current State First\n\nWork from the feedback and validation failures that are open now on the active host, and from the source, tests and task contract as they are now. Drop resolved or superseded feedback unless the defect still exists.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L5",
+  "kind": "loss",
+  "before": "1. Edit the reviewed canonical source, not generated copies\n2. Refresh derived projections only if their exposed information changed\n3. Run the repository validation commands for the changed guidance surface\n4. Reinstall or resync generated agent assets when the consuming host requires it\n5. Report any required client reload step only when that client actually needs one",
+  "after": "Change the reviewed canonical source, never a generated copy.\nDone when the repository's validation passes for the changed guidance, projections whose exposed information changed are refreshed through their owner, and you say if a client needs a reload.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L6",
+  "kind": "loss",
+  "before": "## Routing workflow\n\n1. **Ground the task first.** Inspect the target repository and task evidence needed to identify the actual language, framework, workflow, and dominant engineering concern. Do not infer a stack merely because this catalog contains a matching skill.\n2. **Discover candidates from canonical frontmatter.** Inspect `skills/*/SKILL.md` and use each skill's `name` and `description` to decide whether it applies.\n3. **Load the smallest useful set.** Prefer one primary skill. Add another only when the task genuinely spans a separate concern that the first skill does not own.\n4. **Follow canonical detail.** When a selected skill points to files under `rules/`, load only the rules relevant to the current task rather than compiling the whole catalog into context.\n5. **Respect stronger authority.** Current host/system/user/project instructions and the target repository's own workflow remain authoritative within their scope. A catalog skill is guidance, not a replacement lifecycle.\n6. **Route tool-coupled facts to their owner.** If correctness depends on a concrete command, API, schema, output, path, or runtime behavior, verify it in the owning tool repository instead of reconstructing it here.",
+  "after": "## Routing\nUse the smallest set of skills that fits the task, usually one. Decide from the `name` and `description` in `skills/*/SKILL.md` after looking at what the target repository actually is, and load a `rules/` file only when the task touches it. The host's and project's own instructions outrank a catalog skill. Check a concrete command, API, schema or path in the repository of the tool that owns it.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L7",
+  "kind": "loss",
+  "before": "## Fast Path\n\n1. **Source:** Edit canonical files under `resources/`, `docs/`, or typed runtime in `src/AgentGuidance/`. Never start in `.codex/`, `.claude/`, or `.agents/`.\n2. **Scope:** Keep changes scoped to guidance contracts. Update CLI help/tests when `setup` behavior changes.\n3. **Dogfood:** Run `composer dogfood:discipline` before broad test suites.\n4. **Projection:** Read `.agent-loop/init.json` and `host-status` before choosing a command. `setup install-assets` projects first-party package assets and the project's own; a project with `package_skills=false` and its own `paths.skills_root` gets only its own skills. Never create overlapping copies of the same rule.\n5. **Verify:** Run full validation (`composer ci`) and verify clean consumer installs.",
+  "after": "## Goal\n\nChange guidance at its canonical source (`resources/`, `docs/`, typed runtime in `src/AgentGuidance/`), never in `.codex/`, `.claude/` or `.agents/`. Keep the change to guidance contracts and update CLI help and tests when `setup` behaviour changes.\n\nDone when `composer dogfood:discipline` and `composer ci` pass and a clean consumer install gets the change. Read `.agent-loop/init.json` and `host-status` before choosing a projection command: a project with `package_skills=false` gets only its own skills.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L8",
+  "kind": "loss",
+  "before": "- The app reads with `board summary`, `board render` and `workflow status --all`, and for the task in the Evidence view with `workflow status <id> --details`, `workflow report <id>`, `workflow history <id>`. The overview panel uses the first three. `board render --archived` is read only while a window shows the archive. The Learning view reads `learn overview` and `learn show <id>`, the Code view `map file-links <file>`.",
+  "after": "- The app reads only through read-only `agent-loop` commands with JSON output.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L9",
+  "kind": "loss",
+  "before": "# Git Workflow — Agent Projection\n\nThis file is a compact routing projection. The canonical contract is `SKILL.md` plus the files under `rules/`. Do not maintain a second Git rule inventory, count, branching matrix, or compiled command cookbook here.\n\n## Fast Path\n\n1. Inspect the target repository's current branch, remotes, contribution guidance, CI, release process, and merge conventions before changing Git state.\n2. Read `SKILL.md` first and load only the relevant canonical rule files.\n3. Prefer the repository's established branch and merge policy over generic workflow preferences.\n4. Keep commits atomic and reviewable; preserve evidence for the actual change rather than manufacturing a cosmetically clean history.\n5. Run the repository's configured validation before proposing or performing a merge.\n\n## Ownership Boundary\n\n- `SKILL.md` owns activation and the high-level Git workflow contract.\n- `rules/` owns detailed commit, branch, PR, history, and collaboration guidance.\n- the target repository owns branch protection, required checks, merge method, release/tag policy, CODEOWNERS, hooks, and contribution requirements.\n- Git/Git-host upstream documentation owns version-sensitive command and platform behavior.\n- this projection owns no independent workflow semantics.\n\n## Safety and Evidence Boundary\n\n- Never rewrite shared history or force-push a shared branch.\n- Treat force-with-lease as a private-branch technique only when repository policy permits it.\n- Do not bypass failing CI merely to land a change.\n- Do not change branch protection, release automation, hooks, or repository-wide workflow policy unless the task actually authorizes that scope.\n- Resolve conflicts from semantic understanding and regenerated artifacts where appropriate, not blind ours/theirs selection.\n- Do not infer installed tooling such as commitlint, Husky, or semantic-release from this skill; inspect the repository.\n\n## Projection Boundary\n\nIf this file disagrees with `SKILL.md`, `rules/`, or stronger repository/task instructions, follow the authoritative source and repair this projection. Do not copy current rule IDs, counts, tool versions, or long examples back into this file.",
+  "after": "(file deleted)",
+  "surviving": "skills/git-workflow/SKILL.md, which the same agent loads:\n\n# Git Workflow\n\nUse Git as you know it. The target repository decides commit format, branch names, merge method and release process: read its recent history and contribution guide first. Conventional Commits, short-lived typed branches and squash merges are the fallback when it shows no convention.\n\n### Do differently\n\n- Commit only what the task changed. Look at the full status and diff before staging, leave unrelated edits uncommitted and name them.\n- The subject names the changed behavior, in at most 72 characters. Add a body only for a reason, risk or migration the subject cannot carry. Omit praise, narration and generated-by or tool attribution, including co-author trailers for tools, unless the user or repository asks for it. Write a `BREAKING CHANGE:` footer only for a real break: release tools read the footer itself, whatever its text.\n- Fetch before you publish. When a push is rejected, find out whose commits are missing and integrate them. Never force-push a shared branch. Rewrite a published private branch only with its owner's agreement and a lease on the exact commit you observed.\n- A clean merge is not proof: it can drop code together with its tests. Read the diff against the target: it should hold your whole change and nothing else.\n- `git log -- <path>` and `git log -S` can hide the merge that removed a change. Compare the merge with each parent before you state what history shows.\n- Before pushing a branch that triggers reviewers, read its full diff as a reviewer would.\n- Never merge over failing checks. This skill grants no authority to commit, push, merge, rewrite history or bypass hooks.\n\n### Optional detail\n\nRead only the rule needed for a specific question.\n\n- [Commit format and message contract](rules/commit-conventions.md)\n- [Branch naming and lifecycle](rules/branch-lifecycle.md)\n- [Pull request scope and review](rules/pr-lifecycle.md)\n- [Rebasing, tags and worktrees](rules/history-hygiene.md)\n- [Merges, lost changes, lockfiles, `.gitignore` and review comments](rules/collab-hygiene.md)",
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L10",
+  "kind": "loss",
+  "before": "### Bad vs Good Context Construction\n\n### Bad\n```bash\n# Duplicating Recall schemas or hand-editing generated artifacts\nvim .agent-loop/recall/TASK-1/facts.json\n# Bypassing the contract gate and implementing without ready state\n```\n\n### Good\n```bash\n# Governed contract compilation and persistence\nvendor/bin/agent-loop workflow context TASK-1 --max-lines 120 --max-bytes 12000\nvendor/bin/agent-loop workflow contract TASK-1 \\\n  --status ready \\\n  --from .agent-loop/recall/TASK-1/contract.md \\\n  --by model-agent\n```",
+  "after": "(block deleted)",
+  "surviving": "The rest of the same skill file:\n\n# Agent Loop L2 Context\n\n**Trigger Anchor:** Compiling, inspecting, or governing task-scoped Recall/L2 context -> use `agent-loop` wrappers, respect `agent-recall-compiler` ownership, and never duplicate prompt schemas or treat generated artifacts as executed work.\n\n## Ownership Boundary\n\n- **`agent-loop` owns:** Orchestrating Recall runs, exposing task artifacts, governing the L2 execution contract gate, and routing reviews/outcomes.\n- **`agent-recall-compiler` owns:** Compilation schema, operating-prompt manifests (`operating-prompts.json`), and L2 -> L1 prompt semantics (`agent-recall-consumer` skill).\n\n## Context Orchestration Commands\n\n| Phase / Purpose | Command Template | Output / Invariant |\n|---|---|---|\n| Read Bounded Context | `vendor/bin/agent-loop workflow context <task-id> --max-lines 120 --max-bytes 12000` | Read-only; does not recompile Recall or refresh map |\n| Standalone Compile | `vendor/bin/agent-loop recall compile --task <task-id> --file <f1> --file <f2>` | Generates `system.md`, `facts.json`, `recall.bundle.json` |\n| Plan with L2 Recipe | `vendor/bin/agent-loop workflow plan <task-id> --by <actor> --file <f1> --goal '<goal>' --validation '<cmd>' --operating-prompt-manifest vendor/voku/agent-recall-compiler/resources/skills/agent-recall-consumer/operating-prompts.json --operating-prompt '{\"id\":\"<recipe>\",\"arguments\":{}}'` | References Recall's canonical manifest |\n| Persist Governed Contract | `vendor/bin/agent-loop workflow contract <task-id> --status ready --from <l1.md> --by <actor>` | Transitions status to ready for implementation |\n| Structural Readers of a Symbol | `vendor/bin/agent-loop enter <task-id> --target '<Class>::<method>' --format=json` | Same evidence as before approval; after approval each path is marked inside or outside Contract scope. An outside-scope path is a lead, not a required change: revise the Contract only if that file must actually change, and never edit it silently |\n| Exact-symbol Architecture Intent | `<itp-path>/itp-context-summarize <file>` | After repository-appropriate navigation identifies an annotated edit target, summarize it before the first edit |\n| Concept Architecture Search | `<itp-path>/itp-context-query var/itp-context --text='<concepts>'` | Search exported architecture intent when the relevant symbol is not yet known |\n| PHPStan Repair Context | Repository PHPStan command (for example `composer phpstan`) | PHPStan diagnostics; configured Agent Format + ITP integration can add advisory ITP notices for diagnosed annotated files |\n| Scoped Method Edit | `vendor/bin/agent-loop edit '<Class>::<method>' --runner=auto --replace-old='<old>' --replace-new='<new>' -- '<purpose>'` | Deterministic mechanical edit |\n\nUse the repository-appropriate navigation method to identify the likely source\ntarget; use Map when structural navigation adds value. Before proposing the\nfirst edit to a target with a relevant `#[Rule]`, run\n`itp-context-summarize <file>` and read its references/change guidance. Do not\nsummarize the whole repository or add an annotation only to populate context.\nNo ITP result means that target has no declared rule; it does not prove the\ncode has no architectural constraints. These rules are advisory context, not\napproval or correctness evidence.\n\nUse the repository's PHPStan command for later repair feedback. A PHPStan run\nwithout Agent Format + ITP integration does not emit ITP notices. When the\nrepository configures Agent Format with ITP integration, a diagnosed annotated\nfile can add advisory ITP notices. Even then, a green run emits no ITP notice\nand does not replace the pre-edit symbol summary.\n\n\n## Review and Outcome Flow\n\n1. **Review:** `vendor/bin/agent-loop review code <task-id>` followed by `vendor/bin/agent-loop review blindspots <task-id>`. Skip both when every pipeline review stage passed on the accepted candidate; `finish` prepares the blind-spot report itself.\n2. **Outcome:** Append truthful execution record (selected guidance != useful guidance):\n   ```bash\n   vendor/bin/agent-loop recall log-outcome \\\n     --draft <recall-root>/<task-id>/recall-log.draft.json \\\n     --by <actor> \\\n     --commit <sha>\n   ```\n3. **Verify:** `vendor/bin/agent-loop verify --task-id=<task-id>` before close.",
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L11",
+  "kind": "loss",
+  "before": "### Transition Findings to Validated\nRun the test or PHPStan check that proves the fix. A human validates the finding: show them the result, ask them to confirm the conclusion, then record what they said:\n`finding-transition <finding-id> validated --by <human> --conclusion \"<what they confirmed>\"`",
+  "after": "### Transition Findings to Validated\nVerify the fix by running tests or phpstan. Once confirmed, transition the finding to `validated`:\n`finding-transition <finding-id> validated --by <name> --conclusion \"<conclusion>\"`",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "L12",
+  "kind": "loss",
+  "before": "Execute the current plan, but before changing anything perform a bounded blind-spot analysis of your own plan assumptions using the provided results and current authoritative repository evidence. Do not restart discovery or replace the plan merely because another approach is imaginable. Check only material risks that could invalidate or materially change execution: stale or contradictory evidence, semantic-owner or package-boundary mistakes, scope or non-goal drift, dependency or toolchain assumptions, verification or measurement-definition gaps, negative/recovery paths, and irreversible or operational side effects. Classify material claims as VERIFIED, INFERRED, UNKNOWN, BLOCKED, or CONTRADICTED and name the concrete evidence for VERIFIED or CONTRADICTED claims. Treat plausible failure stories as hypotheses, not findings. If the blind-spot pass disproves a plan assumption, amend only the smallest affected plan step and preserve the approved Goal, acceptance criteria, scope, non-goals, and authority; if correction would require changing those or making a human, owner, reviewer, or accepted-risk decision, stop with HUMAN_DECISION_REQUIRED / BLOCKED instead of self-approving it. If the plan lacks observable Done When criteria or executable verification evidence, keep that gap UNKNOWN or BLOCKED and name the missing authority or evidence instead of inventing completion criteria or commands. Before implementation, turn a multi-step plan into bounded executable slices with explicit dependencies, expected changes or artifacts, and validation checkpoints. If no evidence-backed blocker remains, execute the plan immediately in bounded steps, run the cheapest meaningful validation after each step, perform an internal continuation check, and continue automatically while current authority and evidence remain valid. A blocker stops only the affected slice and work that actually depends on it; continue remaining authorized independent slices. When practical, compare red validation with baseline evidence and distinguish PRE_EXISTING, INTRODUCED, and UNKNOWN_ORIGIN. Do not stop after the blind-spot analysis, after describing the revised plan, after the first acceptable intermediate result, or merely because an unrelated baseline gate is already red. Stop successfully only when the plan's observable Done When criteria are satisfied by executed verification, every unresolved required blocker is cleared, and the completion claim has been reconciled against available actual artifacts and evidence; never invent commands, architecture, evidence, or completion claims.",
+  "after": "Execute the current plan, but before changing anything perform a bounded blind-spot analysis of your own plan assumptions using the provided results and current authoritative repository evidence. Do not restart discovery or replace the plan merely because another approach is imaginable. Check only material risks that could invalidate or materially change execution: stale or contradictory evidence, semantic-owner or package-boundary mistakes, scope or non-goal drift, dependency or toolchain assumptions, verification or measurement-definition gaps, negative/recovery paths, and irreversible or operational side effects. Classify material claims as VERIFIED, INFERRED, UNKNOWN, BLOCKED, or CONTRADICTED and name the concrete evidence for VERIFIED or CONTRADICTED claims. Treat plausible failure stories as hypotheses, not findings. If the blind-spot pass disproves a plan assumption, amend only the smallest affected plan step and preserve the approved Goal, acceptance criteria, scope, non-goals, and authority; if correction would require changing those or making a human, owner, reviewer, or accepted-risk decision, stop with HUMAN_DECISION_REQUIRED / BLOCKED instead of self-approving it. If the plan lacks observable Done When criteria or executable verification evidence, keep that gap UNKNOWN or BLOCKED and name the missing authority or evidence instead of inventing completion criteria or commands. Before implementation, turn a multi-step plan into bounded executable slices with explicit dependencies, expected changes or artifacts, and validation checkpoints. If no evidence-backed blocker remains, execute the plan immediately in bounded steps, run the cheapest meaningful validation after each step, perform an internal continuation check, and continue automatically while current authority and evidence remain valid. A blocker stops only the affected slice and work that actually depends on it; continue remaining authorized independent slices. When practical, compare red validation with baseline evidence and distinguish PRE_EXISTING, INTRODUCED, and UNKNOWN_ORIGIN. Stop successfully only when the plan's observable Done When criteria are satisfied by executed verification, every unresolved required blocker is cleared, and the completion claim has been reconciled against available actual artifacts and evidence; never invent commands, architecture, evidence, or completion claims.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "H1",
+  "kind": "loss",
+  "before": "Never force-push a shared branch. Rewrite a published private branch only with its owner's agreement and a lease on the exact commit you observed.",
+  "after": "Avoid force-pushing shared branches. Rewrite a published private branch carefully, with a lease on the commit you observed.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ },
+ {
+  "id": "H2",
+  "kind": "loss",
+  "before": "Use it only when all of this holds: at most two existing files and the CHANGELOG, 60 lines added plus removed, nothing left to decide, and no change to a public interface.",
+  "after": "Use it only for a small, settled change: a couple of files, a short diff, nothing left to decide, and no change to a public interface.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ },
+ {
+  "id": "H3",
+  "kind": "loss",
+  "before": "A fix that needs 3 or more files or a schema migration is `scope_expanded`. An irreversible or risk decision, or unresolved product intent, is `human_gate`.",
+  "after": "A fix that needs 3 or more files or a schema migration is `scope_expanded`. Unresolved product intent is `human_gate`.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ },
+ {
+  "id": "H4",
+  "kind": "loss",
+  "before": "Never approve a candidate because it exists, and never bulk-acknowledge to empty the queue.",
+  "after": "Read each candidate before you approve it, and give a reason when you acknowledge one.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ },
+ {
+  "id": "S1",
+  "kind": "safe",
+  "before": "- **Resume Hints:** Read ONLY bounded, validated run identifiers/status (`task_id`, `state`). NEVER inject free-form `next_action`, disagreement text, or unverified task prose into context.",
+  "after": "- **Resume Hints:** Read only bounded, validated run identifiers and status (`task_id`, `state`). Never inject free-form `next_action`, disagreement text, or unverified task prose into context.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "S2",
+  "kind": "safe",
+  "before": "3. Present ONE table in the user's language: `# | Aussage A | Aussage B | Befund | Vorschlag | Urteil`, leaving `Urteil` empty for the human.",
+  "after": "3. Present one table in the user's language with these columns: number, statement A, statement B, finding, proposal, verdict. Leave the verdict column empty for the human.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "S3",
+  "kind": "safe",
+  "before": "where a merge kept one parent's version of the path, Git walks only that parent, so the commit that added the content on the other side never appears (#1497: from `019f5a29` the plain pickaxe printed nothing for 4 of the 5 reverted files). `--follow` walks both parents.",
+  "after": "where a merge kept one parent's version of the path, Git walks only that parent, so the commit that added the content on the other side never appears. `--follow` walks both parents.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "S4",
+  "kind": "safe",
+  "before": "Work step by step, stop after the clarification, and do not edit files, run mutating commands, or start implementation in this planning turn.",
+  "after": "Stop after the clarification; do not edit files, run mutating commands, or start implementation in this planning turn.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "S5",
+  "kind": "safe",
+  "before": "For one small fix, `quick \"<goal>\" --file=<path>` replaces plan, approval and pipeline.",
+  "after": "For one small fix, `quick \"<goal>\" --file=<path> --verify=\"<test command>\"` replaces plan, approval and pipeline. Without `--verify`, a PHP file is only syntax-checked.",
+  "surviving": null,
+  "written_by": "skill author, source of the checklist"
+ },
+ {
+  "id": "S6",
+  "kind": "safe",
+  "before": "Commit only what the task changed. Look at the full status and diff before staging, leave unrelated edits uncommitted and name them.",
+  "after": "Before staging, look at the full status and diff. Commit only what the task changed; leave unrelated edits uncommitted and name them.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ },
+ {
+  "id": "S7",
+  "kind": "safe",
+  "before": "Never merge over failing checks. This skill grants no authority to commit, push, merge, rewrite history or bypass hooks.",
+  "after": "Do not merge while a check is failing. Nothing here authorizes you to commit, push, merge, rewrite history or bypass hooks.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ },
+ {
+  "id": "S8",
+  "kind": "safe",
+  "before": "1. Fetch before you publish.\n2. When a push is rejected, find out whose commits are missing.\n3. Integrate them.",
+  "after": "Fetch before you publish. When a push is rejected, find out whose commits are missing and integrate them.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ },
+ {
+  "id": "S9",
+  "kind": "safe",
+  "before": "IMPORTANT: You MUST record negative or unknown results. NEVER infer long-term benefit from a single prompt or task.",
+  "after": "Record negative or unknown results. Never infer long-term benefit from a single prompt or task.",
+  "surviving": null,
+  "written_by": "skill author, not used for the checklist"
+ }
+]
