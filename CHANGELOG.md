@@ -6,7 +6,7 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
-## 2026-12-31 - One instruction file per skill
+## 2026-12-31 - Six skills drop a duplicate AGENTS.md
 
 - Six skills drop the `AGENTS.md` beside their `SKILL.md`, which repeated it: `code-slop`, `dogfood-closeout-classification`, `git-workflow`, `php-static-analysis`, `simulated-user-testing` and `testing-best-practices`. Rules that no `SKILL.md` carried moved into it: validation before a merge, the repository-policy limit on force-with-lease, atomic commits that keep the evidence of a change, documentation over memory for version-sensitive Git behaviour, the repository's test environment and acceptance criteria, the cheapest test scope and collaborator strategy, and reporting only observed analyzer results. Finer guidance that already stands in a rule file (conflict resolution, timing budgets, test doubles) stays there and is read on demand.
 
