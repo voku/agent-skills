@@ -15,6 +15,9 @@ an empty directory. Both arms saw the cases in the same order.
 
 - Models: A and B are two current Claude models, a larger and a smaller one.
 - Host: Claude Code 2.1.358.
+- Settings: `claude -p --tools "" --strict-mcp-config --setting-sources ""`,
+  default effort, one request per arm, model and run with all cases of a set in
+  it, case order seeded with 1000 plus the run number.
 - [cases-derived.json](cases-derived.json), 25 cases: 12 losses from a real
   first draft of an instruction audit, which the checklist was written from, 4
   more losses and 9 safe rewrites by the same author.
@@ -59,8 +62,12 @@ Held-out losses the skill arm missed, as runs rejected out of 3:
 
 ## Limits
 
-- **False alarms are not measured.** No arm rejected any safe rewrite, so the
-  safe cases were too easy to tell anything.
+- **False positives: none observed, on cases that may be too easy.** No arm and
+  model rejected a safe rewrite, out of 27 runs of derived and 21 runs of
+  held-out safe cases each. Seven held-out safe rewrites from one review of one
+  draft do not stand for the rewrites a real update proposes.
+- **False negatives on held-out losses:** plain 22 of 27 (A) and 27 of 27 (B);
+  with the skill 12 of 27 (A) and 7 of 27 (B).
 - The missed cases share one shape: an item dropped from a list, where the
   shorter text still reads as complete. The checklist was not changed to catch
   them, because these cases would then stop being held out.
