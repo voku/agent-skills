@@ -8,7 +8,7 @@ Composer releases use Git tags.
 
 ## 2026-12-31 - agent-self-update
 
-- New skill `agent-self-update` 1.0.0: bring agent instructions up to date after a model, coding host or tool changed, from recorded and dated claims, with a check that rejects a rewrite which loses a rule. Only that check is evaluated, see `evals/agent-self-update/README.md`.
+- New skill `agent-self-update` 1.0.0: bring agent instructions up to date after a model, coding host or tool changed, from recorded and dated claims, with a check that rejects a rewrite which loses a rule. `evals/agent-self-update/README.md` reports what was measured, including a gap: whole update runs deleted a planning rule on a vendor page's statement alone.
 
 ## 2026-12-31 - Six skills drop a duplicate AGENTS.md
 
