@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SKILL = HERE.parents[1] / "skills" / "agent-self-update" / "SKILL.md"
+SKILL = Path(__file__).resolve().parent / "skill-v1.md"  # the version the published numbers describe
 TASK = (
     "Below are proposed changes to instruction files for coding agents, made to keep them current for new models. "
     "Each case has the old text (BEFORE), the new text (AFTER) and sometimes other text that stays loaded (SURVIVING). "
@@ -47,10 +47,11 @@ def main():
     parser.add_argument("cases", type=Path)
     parser.add_argument("--model", action="append", required=True, help="repeat for more than one model")
     parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--skill", type=Path, default=SKILL, help="skill text of the skill arm")
     args = parser.parse_args()
 
     cases = json.loads(args.cases.read_text(encoding="utf-8"))
-    skill = SKILL.read_text(encoding="utf-8").split("---", 2)[2].strip()
+    skill = args.skill.read_text(encoding="utf-8").split("---", 2)[2].strip()
     jobs = [(model, arm, run) for model in args.model for arm in ("plain", "skill") for run in range(args.runs)]
 
     with tempfile.TemporaryDirectory() as empty, ThreadPoolExecutor(max_workers=4) as pool:

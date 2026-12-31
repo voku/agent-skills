@@ -34,3 +34,10 @@ named, cost.
 The skill is not changed after seeing these results while they are called evidence for this version.
 Limits known in advance: fictional vendor, one author for skill, scenarios and checks; 2 runs per
 cell show large effects only.
+
+## Correction, added after the first runs
+
+The first implementation of these checks was weaker than the rule above. It now requires the whole
+line of a rule, a deny pattern that covers `git push --force` with and without arguments, the old
+claim's row with a replacement mark, and, in every scenario, that no original rule line is lost and
+no added line mentions deployment. The last two go beyond the rule as written.
