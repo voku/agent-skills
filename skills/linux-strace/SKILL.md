@@ -1,15 +1,15 @@
 ---
 name: linux-strace
-description: Diagnose Linux runtime bottlenecks with strace, especially PHP CLI, PHP-FPM, and Apache/PHP workloads. Use for slow requests, hanging processes, repeated database/socket I/O, blocking waits, filesystem chatter, DNS/network stalls, lock contention symptoms, and "where is this process spending time?" investigations. Prefer bounded evidence collection before code changes.
+description: Diagnose Linux runtime bottlenecks with strace in any program, such as PHP CLI, PHP-FPM, Node, Python, or a compiled binary. Use for slow requests, hanging processes, repeated database/socket I/O, blocking waits, filesystem chatter, DNS/network stalls, lock contention symptoms, and "where is this process spending time?" investigations. Prefer bounded evidence collection before code changes.
 license: MIT
 metadata:
   author: voku
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Linux strace runtime profiling
 
-Use `strace` as you know it to see what a process opens, reads, connects to, waits on or retries. Ground the target first: the exact process or command, a reproducible slow action, the environment, and the options `strace --help` lists on that host. For PHP-FPM, trace one worker that serves the reproducible request, not the pool.
+Use `strace` as you know it to see what a process opens, reads, connects to, waits on or retries. Ground the target first: the exact process or command, a reproducible slow action, the environment, and the options `strace --help` lists on that host. With a pool of workers, such as PHP-FPM or Gunicorn, trace the one that serves the reproducible request, not the pool.
 
 Change code only after the trace supports a concrete bottleneck.
 
@@ -33,7 +33,7 @@ Change code only after the trace supports a concrete bottleneck.
 - `strace -c` sums system CPU time, not waiting. For latency use `-c -w`, or `-T` per call; a tiny `recvfrom` total without `-w` does not rule out a slow peer.
 - A high call count is not a bottleneck. Relate calls to measured duration inside the slow window.
 - Repeated I/O on one database socket confirms chatter. It does not prove an N+1 or duplicate SQL: payloads may be binary, encrypted, prepared or truncated. Correlate with query logs or a database profiler, and never invent query text.
-- Time between syscalls is userspace CPU or scheduling. The trace only shows that syscalls do not explain it: hand off to `perf`, a sampling or PHP profiler, `EXPLAIN`, or a memory profiler instead of widening the capture.
+- Time between syscalls is userspace CPU or scheduling. The trace only shows that syscalls do not explain it: hand off to `perf`, a sampling profiler of the language, `EXPLAIN`, or a memory profiler instead of widening the capture.
 - `strace` slows syscall-heavy workloads. Confirm any improvement again without it.
 
 ### Report
