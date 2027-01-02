@@ -6,6 +6,11 @@ The catalog is distributed via Git and the skills CLI, with optional Composer
 packaging for PHP consumers. Catalog entries remain dated and tied to Git commits;
 Composer releases use Git tags.
 
+## 2027-01-02 - Skills for every language
+
+- `project-onboarding` 1.1.0 is for a project in any language, or in several. It reads the manifest of each one (`composer.json`, `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Makefile`), also below the root, and takes the test command from the CI workflow where a manifest declares no test or check. What it must not run, and what it must report, stays as it was. See `evals/project-onboarding/README.md` for the comparison with the text before.
+- `linux-strace` 2.0.1 and `code-slop` 3.0.2 say in their descriptions that they are for every language, and not for PHP above all.
+
 ## 2026-12-31 - Six skills drop a duplicate AGENTS.md
 
 - Six skills drop the `AGENTS.md` beside their `SKILL.md`, which repeated it: `code-slop`, `dogfood-closeout-classification`, `git-workflow`, `php-static-analysis`, `simulated-user-testing` and `testing-best-practices`. Rules that no `SKILL.md` carried moved into it: validation before a merge, the repository-policy limit on force-with-lease, atomic commits that keep the evidence of a change, documentation over memory for version-sensitive Git behaviour, the repository's test environment and acceptance criteria, the cheapest test scope and collaborator strategy, and reporting only observed analyzer results. Finer guidance that already stands in a rule file (conflict resolution, timing budgets, test doubles) stays there and is read on demand.
