@@ -8,7 +8,7 @@ Composer releases use Git tags.
 
 ## 2027-01-02 - Skills for every language
 
-- `project-onboarding` 1.1.0 is for a project in any language, or in several. It reads the manifest of each one (`composer.json`, `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Makefile`), also below the root, and takes the commands of the CI workflow where a manifest declares none. What it must not run, and what it must report, stays as it was. See `evals/project-onboarding/README.md` for the comparison with the text before.
+- `project-onboarding` 1.1.0 is for a project in any language, or in several. It reads the manifest of each one (`composer.json`, `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Makefile`), also below the root, and takes the test command from the CI workflow where a manifest declares no test or check. What it must not run, and what it must report, stays as it was. See `evals/project-onboarding/README.md` for the comparison with the text before.
 - `linux-strace` 2.0.1 and `code-slop` 3.0.2 say in their descriptions that they are for every language, and not for PHP above all.
 
 ## 2026-12-31 - Six skills drop a duplicate AGENTS.md
