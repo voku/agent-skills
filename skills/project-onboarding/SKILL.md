@@ -37,10 +37,11 @@ configuration, or run a project's test/static-analysis commands automatically.
    path and that a digest was unavailable.
 2. Treat the commands that the already-read files declare (`scripts`, targets)
    as the canonical declared capability, not proof that a command will pass.
-   Where a manifest declares none, as in Go or Rust, take the commands that the
-   CI workflow runs, and say so. Record whether the executable is available, but
-   do not invoke a package manager merely to rediscover its scripts: listing
-   options vary by version, and plugins and build scripts are executable code.
+   Where a manifest declares no test or check, as in Go or Rust or with only a
+   build script, take the command that the CI workflow runs, and say so. Record
+   whether the executable is available, but do not invoke a package manager
+   merely to rediscover its scripts: listing options vary by version, and plugins
+   and build scripts are executable code.
    Do not run tests, analyzers, builds, or install/update commands until the
    task asks for a verification command and its scope is understood.
 3. Look for the actual configuration files before naming a check, for example
